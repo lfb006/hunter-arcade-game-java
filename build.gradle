@@ -1,13 +1,13 @@
-plugins {
-    id 'java'
+plugins{
     id 'application'
+    id 'java'
     id 'idea'
     id 'org.javamodularity.moduleplugin' version '1.8.15'
     id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
-group = 'org.ASML'
-version = '1.0-SNAPSHOT'
+group 'org.as'
+version '0.1-SNAPSHOT'
 
 repositories {
     mavenCentral()
@@ -17,21 +17,29 @@ run {
     standardInput = System.in
 }
 
-dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-}
-
 test {
     useJUnitPlatform()
+
+    testLogging {
+        events "passed", "skipped", "failed", "standard_out", "standard_error"
+    }
 }
 
+// Needs to be 17, ideally, it should match your JDK
 javafx {
     version = "22.0.1"
     modules = [ 'javafx.controls', 'javafx.fxml' ]
 }
 
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.2'
+}
+
 application {
-    mainModule.set('org.ASML')
-    mainClass.set('org.ASML.Main')
+    mainModule.set("csci205_jams")
+    mainClass.set("jam10.trafficlightmvc.TrafficLightMain")
+    if (project.hasProperty("mainClass")) {
+        mainClass.set(project.property("mainClass").toString())
+    }
 }
