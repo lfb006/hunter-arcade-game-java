@@ -3,14 +3,14 @@
  * Fall 2024
  * Instructor: Prof. Lily
  *
- * Name: Andrew Tandler
- * Section: YOUR SECTION
- * Date: 11/11/24
- * Time: 10:17 AM
+ * Name: Luis Barrios
+ * Section: 02 / 61
+ * Date: 11/11/2024
+ * Time: 1:17 PM
  *
  * Project: csci205_final_project
  * Package: org.skeet
- * Class: main
+ * Class: Player
  *
  * Description:
  *
@@ -18,5 +18,5 @@
  */
 package org.skeet;
 
-class main {
+public class Player {
 }
