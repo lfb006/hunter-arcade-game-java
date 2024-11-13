@@ -19,4 +19,10 @@
 package org.skeet;
 
 public class Controller {
+    public void initEventHandlers() {
+        // todo
+    }
+    public void initBindings() {
+        // todo
+    }
 }

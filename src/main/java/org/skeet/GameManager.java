@@ -19,4 +19,17 @@
 package org.skeet;
 
 public class GameManager {
+    private int score;
+    public GameManager(int score) {
+        this.score = score;
+    }
+    public int getScore() {
+        return score;
+    }
+    public void setScore(int score) {
+        if (Gun.hit() == true) {
+            this.score += 1;
+        }
+    }
+
 }

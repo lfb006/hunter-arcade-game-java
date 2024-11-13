@@ -18,5 +18,13 @@
  */
 package org.skeet;
 
-public class Gun {
+abstract class Gun {
+    private int magazineCap;
+    private double reloadTime;
+    private int ammoLeftInChamber;
+    private double timeBetweenShots;
+
+    public void fire() {
+        // todo
+    }
 }

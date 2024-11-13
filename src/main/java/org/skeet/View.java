@@ -1,4 +1,5 @@
 package org.skeet;
+
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -10,6 +11,12 @@ public class View extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        
+
+    }
+    public void initsceneGraph() {
+        // todo
+    }
+    public void initStyle() {
+        // todo
     }
 }
