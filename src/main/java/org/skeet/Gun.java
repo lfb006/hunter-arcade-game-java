@@ -21,7 +21,7 @@ package org.skeet;
 abstract class Gun {
     private final int MAGAZINECAP;
     private double reloadTime;
-    private static int ammoLeftInChamber;
+    private int ammoLeftInChamber;
     private double timeBetweenShots;
 
     /**
