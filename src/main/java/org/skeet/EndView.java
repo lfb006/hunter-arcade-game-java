@@ -3,7 +3,7 @@ package org.skeet;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-public class View extends Application {
+public class EndView extends Application {
 
     public static void main(String[] args) {
         launch(args);
