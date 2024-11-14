@@ -18,6 +18,12 @@
  */
 package org.skeet;
 
-public class View {
-    
+import javafx.scene.layout.Pane;
+
+public class GameView {
+    /** The base container that will contain all the objects for the game */
+    private Pane root;
+
+    /** How the view will get data from the model */
+    private GameManager theModel;
 }
