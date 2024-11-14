@@ -19,4 +19,5 @@
 package org.skeet;
 
 public class View {
+    
 }
