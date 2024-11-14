@@ -18,21 +18,24 @@
  */
 package org.skeet;
 
-<<<<<<<< HEAD:src/main/java/org/skeet/skeetType.java
-public class skeetType {
-    enum SkeetType {
-        regularSkeet, regularBird, Deer, Hawk
+import javafx.application.Application;
+import javafx.stage.Stage;
+
+public class GameView extends Application {
+
+
+    public static void main(String[] args) {
+        launch(args);
     }
 
-}
-========
-import javafx.scene.layout.Pane;
+    @Override
+    public void start(Stage primaryStage) {
 
-public class GameView {
-    /** The base container that will contain all the objects for the game */
-    private Pane root;
-
-    /** How the view will get data from the model */
-    private GameManager theModel;
+    }
+    public void initsceneGraph() {
+        // todo
+    }
+    public void initStyle() {
+        // todo
+    }
 }
->>>>>>>> origin/main:src/main/java/org/skeet/GameView.java
