@@ -18,7 +18,7 @@
  */
 package org.skeet;
 
-public class Gun {
+abstract class Gun {
     private final int MAGAZINECAP;
     private double reloadTime;
     private static int ammoLeftInChamber;
@@ -42,13 +42,23 @@ public class Gun {
     /**
      * Gun fires amd looses ammo.
      */
-    public static void fire(){
-        ammoLeftInChamber --;
+    public void fire(){
+        this.ammoLeftInChamber --;
+    }
+
+    /**
+     * Checks if the gun is able to shoot.
+     *
+     * @param gun the gun that it is checking
+     * @return
+     */
+    public boolean canShoot(Gun gun){
+
+        return false;
     }
 
     /** Getters and setters for various attributes */
-    //public int getMagazineCap() {return magazineCap;}
-    //public void setMagazineCap(int magazineCap) {this.magazineCap = magazineCap;}
+    public int getMagazineCap() {return MAGAZINECAP;}
     public double getReloadTime() {return reloadTime;}
     public void setReloadTime(double reloadTime) {this.reloadTime = reloadTime;}
     public int getAmmoLeftInChamber() {return ammoLeftInChamber;}

@@ -27,6 +27,9 @@ public class Player {
     private String name;
     private int ammoLeft;
 
+    //New gun
+    private Gun gun;
+
     /**
      * Constructor for Player.
      *
@@ -42,7 +45,7 @@ public class Player {
      * Player fires the gun.
      */
     public void shoot(){
-        Gun.fire();
+        gun.fire();
         ammoLeft --;
     }
 
