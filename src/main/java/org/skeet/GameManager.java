@@ -12,7 +12,7 @@
  * Package: org.skeet
  * Class: GameManager
  *
- * Description:
+ * Description: Class that manages several aspects of the game, such as the score entities and who the player is.
  *
  * ****************************************
  */
