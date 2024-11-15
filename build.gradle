@@ -39,6 +39,7 @@ dependencies {
 application {
     mainModule.set("csci205_jams")
     mainClass.set("jam10.trafficlightmvc.TrafficLightMain")
+
     if (project.hasProperty("mainClass")) {
         mainClass.set(project.property("mainClass").toString())
     }
