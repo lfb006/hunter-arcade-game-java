@@ -3,7 +3,7 @@
  * Fall 2024
  * Instructor: Prof. Lily
  *
- * Name: Jameson McParland
+ * Name: Alex Searle
  * Section: 9 --> 9:50
  * Date: 11/13/2024
  * Time: 9:19 AM
@@ -18,24 +18,34 @@
  */
 package org.skeet;
 
-import javafx.application.Application;
-import javafx.stage.Stage;
 
-public class GameView extends Application {
+import javafx.scene.image.Image;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.Pane;
+
+import java.util.stream.Stream;
+
+public class GameView {
+
+    private Pane root;
+
+    private GameManager theModel;
 
 
-    public static void main(String[] args) {
-        launch(args);
+    public Pane getRoot() {
+        return root;
     }
 
-    @Override
-    public void start(Stage primaryStage) {
+    public GameView(GameManager theModel) {
+        this.theModel = theModel;
 
+        initSceneGraph();
+        initStyle();
     }
-    public void initsceneGraph() {
-        // todo
+    public void initSceneGraph() {
+        root = new Pane();
     }
     public void initStyle() {
-        // todo
+
     }
 }

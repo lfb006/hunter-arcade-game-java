@@ -18,18 +18,28 @@
  */
 package org.skeet;
 
+import java.util.ArrayList;
+
 public class GameManager {
+
     private int score;
-    public GameManager(int score) {
-        this.score = score;
+
+    private Player player;
+
+    private ArrayList<Entity> entities;
+
+    public GameManager() {
+        this.score = 0;
     }
     public int getScore() {
         return score;
     }
+
     public void setScore(int score) {
-        if (Gun.hit() == true) {
-            this.score += 1;
-        }
+    }
+
+    public ArrayList<Entity> getEntities() {
+        return entities;
     }
 
 }

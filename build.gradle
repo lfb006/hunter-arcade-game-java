@@ -37,8 +37,8 @@ dependencies {
 }
 
 application {
-    mainModule.set("csci205_jams")
-    mainClass.set("jam10.trafficlightmvc.TrafficLightMain")
+    mainModule.set("csci205_final_project")
+    mainClass.set("org.skeet.Main")
     if (project.hasProperty("mainClass")) {
         mainClass.set(project.property("mainClass").toString())
     }
