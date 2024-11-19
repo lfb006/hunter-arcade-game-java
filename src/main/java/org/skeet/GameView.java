@@ -19,22 +19,34 @@
 package org.skeet;
 
 
-import javafx.scene.image.Image;
-import javafx.scene.layout.BackgroundImage;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
-import java.util.stream.Stream;
-
+/**
+ * A class the creates the javafx scene graph for skeet shooter game.
+ */
 public class GameView {
 
+    /** The root node of our scene graph. */
     private Pane root;
 
+    /** The Vbox that displays the score. */
+    private VBox scorePane;
+
+    /** The score value to be displayed. */
+    private Label lblScoreValue;
+
+    /** The label of the score. */
+    private Label lblScore;
+
+    /** The model that contains all the game information. */
     private GameManager theModel;
 
-
-    public Pane getRoot() {
-        return root;
-    }
 
     public GameView(GameManager theModel) {
         this.theModel = theModel;
@@ -42,10 +54,54 @@ public class GameView {
         initSceneGraph();
         initStyle();
     }
-    public void initSceneGraph() {
-        root = new Pane();
-    }
-    public void initStyle() {
 
+    /**
+     * Set up the scene graph for our game.
+     */
+    public void initSceneGraph() {
+        // Set up all the objects in the scene graph
+        root = new Pane();
+        scorePane = new VBox();
+        lblScoreValue = new Label("0");
+        lblScore = new Label("Score:");
+
+        // Position the score board and add the labels to it
+        scorePane.relocate(50,30);
+        scorePane.getChildren().add(lblScore);
+        scorePane.getChildren().add(lblScoreValue);
+
+        // Add all the elements to the scene graph
+        root.getChildren().addAll(scorePane);
+    }
+
+    /**
+     * Set up the styling for the components in our scene graph.
+     */
+    public void initStyle() {
+        // Set the color of the score board to yellow
+        lblScoreValue.setTextFill(Color.YELLOW);
+        lblScore.setTextFill(Color.YELLOW);
+
+        // Set the font of the score board to Liberation Mono
+        lblScoreValue.setFont(Font.font("Liberation Mono", FontWeight.BOLD, 20));
+        lblScore.setFont(Font.font("Liberation Mono", FontWeight.BOLD, 20));
+    }
+
+    /**
+     * Returns the root node of the scene graph.
+     *
+     * @return The pane that is the root node of the scene graph.
+     */
+    public Pane getRoot() {
+        return root;
+    }
+
+    /**
+     * Returns lblScoreValue.
+     *
+     * @return the label showing the score.
+     */
+    public Label getLabelScore() {
+        return lblScoreValue;
     }
 }
