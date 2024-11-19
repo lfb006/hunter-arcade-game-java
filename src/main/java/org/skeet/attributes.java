@@ -52,4 +52,7 @@ public class attributes {
     public void clayHit(int clay) {
         this.clay++;
     }
+    public void raiseScore(int score) {
+        this.score += 1;
+    }
 }
