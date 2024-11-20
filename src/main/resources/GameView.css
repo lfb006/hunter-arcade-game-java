@@ -3,3 +3,10 @@
     -fx-background-repeat: stretch;
     -fx-background-position: center center;
 }
+
+.bullseye {
+    -fx-background-image: url("BullseyeCursor.png");
+    -fx-background-size: 100 100;
+    -fx-background-repeat: stretch;
+    -fx-background-position: center center;
+}

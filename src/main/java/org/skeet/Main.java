@@ -41,6 +41,7 @@ public class Main extends Application {
 
         // Add css styling to the scene graph
         this.theView.getRoot().getStyleClass().add("root");
+        this.theView.getBullseyePane().getStyleClass().add("bullseye");
         scene.getStylesheets().add(getClass().getResource("/GameView.css").toExternalForm());
 
         primaryStage.show();

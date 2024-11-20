@@ -20,7 +20,7 @@ package org.skeet;
 
 
 /**
- * A class the makes sure that the model and the views data are in sync.
+ * A class the makes sure that the model and the views data are in sync
  * and handles any events in the view and updates model and view.
  */
 public class Controller {
@@ -44,6 +44,23 @@ public class Controller {
      */
     public void initEventHandlers() {
         // todo
+        // When the mouse is moved move the bullseye pane containing the cursor image with it to make it seam
+        // like a cursor
+        this.theView.getRoot().setOnMouseMoved( event -> {
+            this.theView.getBullseyePane().relocate(event.getX() - 50, event.getY() - 50);
+        });
+
+        // Hide the scope when the cursor leaves the screen
+        this.theView.getRoot().setOnMouseExited( event -> {
+            this.theView.getBullseyePane().setPrefSize(0, 0);
+        });
+
+        // Show the scope when the cursor enters the screen
+        this.theView.getRoot().setOnMouseEntered(event -> {
+            this.theView.getBullseyePane().setPrefSize(100, 100);
+        });
+
+        this.theView.getRoot().setOnMouseDragged(this.theView.getRoot().getOnMouseMoved());
     }
 
     /**

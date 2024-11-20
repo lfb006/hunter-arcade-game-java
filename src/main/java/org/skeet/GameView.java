@@ -19,10 +19,10 @@
 package org.skeet;
 
 
-import javafx.scene.control.Button;
+import javafx.scene.ImageCursor;
 import javafx.scene.control.Label;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -43,6 +43,8 @@ public class GameView {
 
     /** The label of the score. */
     private Label lblScore;
+
+    private Pane bullseyePane;
 
     /** The model that contains all the game information. */
     private GameManager theModel;
@@ -70,8 +72,13 @@ public class GameView {
         scorePane.getChildren().add(lblScore);
         scorePane.getChildren().add(lblScoreValue);
 
+        // Set up the pane that will have the background image of our scope
+        bullseyePane = new Pane();
+        bullseyePane.setPrefSize(100, 100);
+
+
         // Add all the elements to the scene graph
-        root.getChildren().addAll(scorePane);
+        root.getChildren().addAll(scorePane, bullseyePane);
     }
 
     /**
@@ -85,6 +92,11 @@ public class GameView {
         // Set the font of the score board to Liberation Mono
         lblScoreValue.setFont(Font.font("Liberation Mono", FontWeight.BOLD, 20));
         lblScore.setFont(Font.font("Liberation Mono", FontWeight.BOLD, 20));
+
+        // Set up a blank cursor so we can make the bullseye bigger
+        // Created with help from: https://stackoverflow.com/questions/21894882/how-to-create-custom-cursor-in-javafx
+        Image cursorImage = new Image(this.getClass().getClassLoader().getResourceAsStream("Empty.png"));
+        root.setCursor(new ImageCursor(cursorImage));
     }
 
     /**
@@ -103,5 +115,9 @@ public class GameView {
      */
     public Label getLabelScore() {
         return lblScoreValue;
+    }
+
+    public Pane getBullseyePane() {
+        return bullseyePane;
     }
 }
