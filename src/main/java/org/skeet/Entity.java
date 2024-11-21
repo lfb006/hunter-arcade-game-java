@@ -18,11 +18,11 @@
  */
 package org.skeet;
 
-abstract class Entity {
+public abstract class Entity {
     public int point;
     public double speed;
     public boolean isHit;
 
-    abstract void hasBeenHit();
+    public abstract void hasBeenHit();
 
 }
