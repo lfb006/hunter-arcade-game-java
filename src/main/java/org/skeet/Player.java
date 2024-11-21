@@ -31,7 +31,7 @@ public class Player {
     private Gun gun;
 
     /**
-     * Constructor for Player.
+     * Constructor for Player
      *
      * @param name the players name
      * @param ammoLeft the ammo left in chamber
