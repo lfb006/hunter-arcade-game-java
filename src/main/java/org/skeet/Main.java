@@ -1,20 +1,49 @@
-/* *****************************************
-* CSCI 205 - Software Engineering and Design
-* Fall 2024
-* Instructor: Prof. Lily
-*
-* Name: Andrew Tandler
-* Section: YOUR SECTION
-* Date: 11/21/24
-* Time: 1:23 PM
-*
-* Project: csci205_final_project
-* Package: org.skeet
-* Class: Main
-*
-* Description:
-*
-* ****************************************
-*/
-package org.skeet; class Main {
+package org.skeet;
+
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+/**
+ * The main class where the skeet shooter game is run.
+ */
+public class Main extends Application {
+
+    /** The game manager that stores all the data for this game. */
+    private GameManager theModel;
+
+    /** The view that we display to the user. */
+    private GameView theView;
+
+    /** The controller that handles all the inputs and keeps the model and view up to date with each other. */
+    private Controller theController;
+
+    public void init() throws Exception {
+        super.init();
+        this.theModel = new GameManager();
+        this.theView = new GameView(this.theModel);
+        this.theController = new Controller(theModel, theView);
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    @Override
+    public void start(Stage primaryStage) {
+        // Set up the stage and scene graph
+        primaryStage.setTitle("SKEET");
+        primaryStage.setResizable(false);
+        Scene scene = new Scene(this.theView.getRoot());
+        primaryStage.setScene(scene);
+        primaryStage.setHeight(1024);
+        primaryStage.setWidth(1792);
+
+        // Add css styling to the scene graph
+        this.theView.getRoot().getStyleClass().add("root");
+        this.theView.getBullseyePane().getStyleClass().add("bullseye");
+        scene.getStylesheets().add(getClass().getResource("/GameView.css").toExternalForm());
+
+        primaryStage.show();
+    }
 }
