@@ -69,7 +69,7 @@ public class Controller {
 
         for(int i = 0; i < theView.getEntities().size(); i++) {
             Label skeetView =  theView.getEntities().get(i);
-            skeetView.setOnMouseEntered(event -> {
+            skeetView.setOnMouseClicked(event -> {
                 int indexOfSkeet = theView.getEntities().indexOf(skeetView);
                 Entity skeetModel = theModel.getEntities().get(indexOfSkeet);
                 Label skeetLabel = theView.getEntities().get(indexOfSkeet);
