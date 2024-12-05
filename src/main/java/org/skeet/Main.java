@@ -38,7 +38,7 @@ public class Main extends Application {
     public void start(Stage primaryStage) {
         Scene scene = null;
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("menu.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/menu.fxml"));
             Parent root = loader.load();
             scene = new Scene(root);
 
@@ -58,7 +58,7 @@ public class Main extends Application {
         // Add css styling to the scene graph
         this.theView.getRoot().getStyleClass().add("root");
         this.theView.getBullseyePane().getStyleClass().add("bullseye");
-        scene.getStylesheets().add(getClass().getResource("/GameView.css").toExternalForm());
+        // scene.getStylesheets().add(getClass().getResource("/GameView.css").toExternalForm());
 
         primaryStage.show();
     }
