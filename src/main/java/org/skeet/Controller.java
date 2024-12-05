@@ -64,6 +64,22 @@ public class Controller {
 
         this.theView.getRoot().setOnMouseDragged(this.theView.getRoot().getOnMouseMoved());
 
+        for(int i = 0; i < theView.getEntities().size(); i++) {
+            Label skeetView =  theView.getEntities().get(i);
+            skeetView.setOnMouseEntered(event -> {
+                int indexOfSkeet = theView.getEntities().indexOf(skeetView);
+                Entity skeetModel = theModel.getEntities().get(indexOfSkeet);
+                Label skeetLabel = theView.getEntities().get(indexOfSkeet);
+                if (skeetModel.isHit() == false) {
+                    theModel.updateScore(skeetModel.getPoints());
+                    skeetModel.hasBeenHit();
+                }
+                theView.getEntities().remove(indexOfSkeet);
+                theModel.getEntities().remove(indexOfSkeet);
+                theView.getRoot().getChildren().remove(skeetLabel);
+            });
+        }
+
     }
 
     /**

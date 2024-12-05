@@ -81,8 +81,8 @@ public class GameManager {
     /**
      * Increase the score by one.
      */
-    public void incrementScore() {
-        int newScore = this.scoreProperty.get() + 1;
+    public void updateScore(int score) {
+        int newScore = this.scoreProperty.get() + score;
         this.scoreProperty.set(newScore);
     }
 
