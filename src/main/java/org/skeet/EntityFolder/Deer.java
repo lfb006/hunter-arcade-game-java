@@ -19,15 +19,23 @@
 package org.skeet.EntityFolder;
 
 import org.skeet.Entity;
+import org.skeet.EntityType;
 
-class Deer extends Entity {
-    public Deer() {
-        this.point = 5;
-        this.speed = 5;
-        this.isHit = false;
+public class Deer extends Entity {
+
+    private final EntityType type;
+    public Deer(int posX, int posY) {
+        super(5, 0.7, 0, posX, posY, "Deer 1.png");
+        this.type = EntityType.DEER;
     }
 
-    public void hasBeenHit() {
-        this.isHit = true;
-    }
+    @Override
+   public EntityType getType() {
+        return type;
+   }
+
+   @Override
+   public void updatePosition() {
+       this.positionXProperty().set(this.getPositionX() + this.getVelocityX());
+   }
 }

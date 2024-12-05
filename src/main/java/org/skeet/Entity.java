@@ -18,11 +18,87 @@
  */
 package org.skeet;
 
+import javafx.beans.property.SimpleDoubleProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+
 public abstract class Entity {
-    public int point;
-    public double speed;
-    public boolean isHit;
 
-    public abstract void hasBeenHit();
+    protected static final double GRAVITY = 0.0001;
 
+    private int points;
+
+    private double velocityX;
+
+    private double velocityY;
+
+    private SimpleDoubleProperty positionX;
+
+    private SimpleDoubleProperty positionY;
+
+    private boolean isHit;
+
+    private String imageName;
+
+
+    public Entity(int points, double velocityX, double velocityY, int positionX, int positionY, String imageName) {
+        this.points = points;
+        this.velocityX = velocityX;
+        this.velocityY = velocityY;
+        this.positionX = new SimpleDoubleProperty(positionX);
+        this.positionY = new SimpleDoubleProperty(positionY);
+        this.isHit = false;
+        this.imageName = imageName;
+    }
+
+    public abstract EntityType getType();
+
+    public abstract void updatePosition();
+
+    public double getPositionX() {
+        return positionX.get();
+    }
+
+    public SimpleDoubleProperty positionXProperty() {
+        return positionX;
+    }
+
+    public double getPositionY() {
+        return positionY.get();
+    }
+
+    public SimpleDoubleProperty positionYProperty() {
+        return positionY;
+    }
+
+    public void hasBeenHit(){
+        this.isHit = true;
+    }
+
+    public int getPoints() {
+        return points;
+    }
+
+    public double getVelocityX() {
+        return velocityX;
+    }
+
+    public double getVelocityY() {
+        return velocityY;
+    }
+
+    public boolean isHit() {
+        return isHit;
+    }
+
+    public void setVelocityX(double velocityX) {
+        this.velocityX = velocityX;
+    }
+
+    public void setVelocityY(double velocityY) {
+        this.velocityY = velocityY;
+    }
+
+    public String getImageName() {
+        return imageName;
+    }
 }

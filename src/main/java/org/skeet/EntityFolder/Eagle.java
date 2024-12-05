@@ -19,15 +19,27 @@
 package org.skeet.EntityFolder;
 
 import org.skeet.Entity;
+import org.skeet.EntityType;
 
-class Eagle extends Entity {
-    public Eagle() {
-        this.point = 7;
-        this.speed = 6;
-        this.isHit = false;
+public class Eagle extends Entity {
+
+    private final EntityType type;
+
+    public Eagle(int posX, int posY) {
+        super(7, 1, -0.075, posX, posY, "Eagle.png");
+        this.type = EntityType.EAGLE;
     }
 
-    public void hasBeenHit() {
-        this.isHit = true;
+    public EntityType getType() {
+        return type;
+    }
+
+    public void updatePosition() {
+        this.positionXProperty().set(this.getPositionX() + getVelocityX());
+        if(this.getPositionX() > 0) {
+            this.positionYProperty().set(this.getPositionY() + (getVelocityY() + Entity.GRAVITY));
+            double newYVelocity = this.getVelocityY() + Entity.GRAVITY;
+            this.setVelocityY(newYVelocity);
+        }
     }
 }

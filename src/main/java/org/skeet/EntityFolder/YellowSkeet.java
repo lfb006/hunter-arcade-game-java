@@ -19,15 +19,29 @@
 package org.skeet.EntityFolder;
 
 import org.skeet.Entity;
+import org.skeet.EntityType;
 
-class YellowSkeet extends Entity {
-    public YellowSkeet() {
-        this.point = 3;
-        this.speed = 3;
-        this.isHit = false;
+public class YellowSkeet extends Entity {
+
+    private final EntityType type;
+
+    public YellowSkeet(int posX, int posY) {
+        super(3, 0.6, -0.03, posX, posY, "Skeet 1.png");
+        this.type = EntityType.YELLOW_SKEET;
     }
 
-    public void hasBeenHit() {
-        this.isHit = true;
+    @Override
+    public EntityType getType() {
+        return type;
+    }
+
+    @Override
+    public void updatePosition() {
+        this.positionXProperty().set(this.getPositionX() + this.getVelocityX());
+        if(this.getPositionX() > 0) {
+            this.positionYProperty().set(this.getPositionY() + (this.getVelocityY() + Entity.GRAVITY));
+            double newYVelocity = this.getVelocityY() + Entity.GRAVITY;
+            this.setVelocityY(newYVelocity);
+        }
     }
 }

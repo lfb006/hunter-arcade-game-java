@@ -19,6 +19,8 @@
 package org.skeet;
 
 
+import javafx.scene.control.Label;
+
 /**
  * A class the makes sure that the model and the views data are in sync
  * and handles any events in the view and updates model and view.
@@ -61,6 +63,7 @@ public class Controller {
         });
 
         this.theView.getRoot().setOnMouseDragged(this.theView.getRoot().getOnMouseMoved());
+
     }
 
     /**
@@ -70,5 +73,12 @@ public class Controller {
         // TODO
         // Used this to help for the line below: https://stackoverflow.com/questions/33146167/javafx-binding-label-with-int-value
         theView.getLabelScore().textProperty().bind(this.theModel.scorePropertyProperty().asString());
+
+        for(int i = 0; i < theModel.getEntities().size(); i++) {
+            Label skeetView = theView.getEntities().get(i);
+            Entity skeetModel = theModel.getEntities().get(i);
+            skeetView.layoutXProperty().bind(skeetModel.positionXProperty());
+            skeetView.layoutYProperty().bind(skeetModel.positionYProperty());
+        }
     }
 }

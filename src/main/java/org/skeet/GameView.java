@@ -20,12 +20,16 @@ package org.skeet;
 
 
 import javafx.scene.ImageCursor;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+
+import java.util.ArrayList;
 
 /**
  * A class the creates the javafx scene graph for skeet shooter game.
@@ -44,7 +48,14 @@ public class GameView {
     /** The label of the score. */
     private Label lblScore;
 
+    /** The pane that will act as our cursor */
     private Pane bullseyePane;
+
+    private ArrayList<Label> entities;
+
+    private final double X_VELOCITY = 0.40;
+    private  double yVelocity = -0.05;
+    private final double Y_ACCELERATION = 0.000025;
 
     /** The model that contains all the game information. */
     private GameManager theModel;
@@ -79,6 +90,14 @@ public class GameView {
 
         // Add all the elements to the scene graph
         root.getChildren().addAll(scorePane, bullseyePane);
+
+        // Add all the skeets and animals to the scene graph
+        entities = new ArrayList<>();
+        for(Entity entity : theModel.getEntities()) {
+            Label newEntity = new Label();
+            entities.add(newEntity);
+            root.getChildren().add(newEntity);
+        }
     }
 
     /**
@@ -97,6 +116,30 @@ public class GameView {
         // Created with help from: https://stackoverflow.com/questions/21894882/how-to-create-custom-cursor-in-javafx
         Image cursorImage = new Image(this.getClass().getClassLoader().getResourceAsStream("Empty.png"));
         root.setCursor(new ImageCursor(cursorImage));
+
+        // Set the images for all the entities
+        for(int i = 0; i < entities.size(); i++) {
+            Entity entity = theModel.getEntities().get(i);
+            EntityType type = entity.getType();
+            Label entityLabel = entities.get(i);
+
+            Image image = new Image(this.getClass().getClassLoader().getResourceAsStream(entity.getImageName()));
+            ImageView imageView = new ImageView(image);
+            switch(type) {
+                case DEER:
+                    imageView.setFitHeight(50);
+                    imageView.setFitWidth(100);
+                    break;
+                case EAGLE:
+                    imageView.setFitHeight(40);
+                    imageView.setFitWidth(40);
+                default:
+                    imageView.setFitHeight(20);
+                    imageView.setFitWidth(20);
+            }
+
+            entityLabel.setGraphic(imageView);
+        }
     }
 
     /**
@@ -119,5 +162,9 @@ public class GameView {
 
     public Pane getBullseyePane() {
         return bullseyePane;
+    }
+
+    public ArrayList<Label> getEntities() {
+        return entities;
     }
 }

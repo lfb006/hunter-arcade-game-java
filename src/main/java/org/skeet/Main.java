@@ -1,5 +1,6 @@
 package org.skeet;
 
+import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -45,5 +46,15 @@ public class Main extends Application {
         scene.getStylesheets().add(getClass().getResource("/GameView.css").toExternalForm());
 
         primaryStage.show();
+
+        AnimationTimer timer = new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+                for(Entity entity: theModel.getEntities()) {
+                    entity.updatePosition();
+                }
+            }
+        };
+        timer.start();
     }
 }
