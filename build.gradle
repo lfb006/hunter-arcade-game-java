@@ -1,3 +1,11 @@
+// Gradle build file
+// CSCI 205 - Software Engineering and Design
+// Bucknell University
+// Author - B. King
+// Update Log
+// 2022-Fall - added javamodularity, updated versions of javafxplugin
+// 2023-spring - modified testLogging events
+
 plugins{
     id 'application'
     id 'java'

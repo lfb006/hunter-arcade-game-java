@@ -2,8 +2,13 @@ package org.skeet;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.skeet.Menu.MenuController;
+
+import java.io.IOException;
 
 /**
  * The main class where the skeet shooter game is run.
@@ -32,18 +37,29 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        // Set up the stage and scene graph
-        primaryStage.setTitle("SKEET");
-        primaryStage.setResizable(false);
-        Scene scene = new Scene(this.theView.getRoot());
-        primaryStage.setScene(scene);
-        primaryStage.setHeight(1024);
-        primaryStage.setWidth(1792);
+        Scene scene = null;
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/menu.fxml"));
+            Parent root = loader.load();
+            scene = new Scene(root);
+
+            primaryStage.setTitle("SKEET");
+            primaryStage.setResizable(false);
+            primaryStage.setScene(scene);
+            primaryStage.setHeight(1024);
+            primaryStage.setWidth(1792);
+            primaryStage.show();
+
+            MenuController controller = loader.getController();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
         // Add css styling to the scene graph
         this.theView.getRoot().getStyleClass().add("root");
         this.theView.getBullseyePane().getStyleClass().add("bullseye");
-        scene.getStylesheets().add(getClass().getResource("/GameView.css").toExternalForm());
+        // scene.getStylesheets().add(getClass().getResource("/GameView.css").toExternalForm());
 
         primaryStage.show();
 

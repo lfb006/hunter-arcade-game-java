@@ -12,13 +12,15 @@
  * Package: org.skeet
  * Class: Gun
  *
- * Description:
+ * Description: Gun class that contains methods and attributes
+ * for the gun that will be shooting during the game.
  *
  * ****************************************
  */
 package org.skeet;
 
 abstract class Gun {
+    /** Initialize attributes */
     private final int MAGAZINECAP;
     private double reloadTime;
     private int ammoLeftInChamber;
@@ -47,14 +49,18 @@ abstract class Gun {
     }
 
     /**
-     * Checks if the gun is able to shoot.
-     *
-     * @param gun the gun that it is checking
-     * @return
+     * Method to check if gun can shoot
+     * @return true if gun can shoot, false if not
      */
-    public boolean canShoot(Gun gun){
+    public boolean canShoot() {
+        return ammoLeftInChamber > 0;
+    }
 
-        return false;
+    /**
+     * Method to reload gun
+     */
+    public void reload() {
+        ammoLeftInChamber = MAGAZINECAP;
     }
 
     /** Getters and setters for various attributes */

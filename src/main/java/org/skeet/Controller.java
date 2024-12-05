@@ -21,12 +21,15 @@ package org.skeet;
 
 import javafx.scene.control.Label;
 
+import javafx.fxml.FXML;
+import javafx.stage.Stage;
+
 /**
  * A class the makes sure that the model and the views data are in sync
  * and handles any events in the view and updates model and view.
  */
 public class Controller {
-
+    private Stage stage;
     /** The GameManger object that holds all the data about the current game. */
     private GameManager theModel;
 
