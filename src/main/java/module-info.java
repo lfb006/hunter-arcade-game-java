@@ -3,4 +3,5 @@ module csci205_final_project {
     requires javafx.controls;
     requires javafx.fxml;
     exports org.skeet;
+    exports org.skeet.Menu;
 }

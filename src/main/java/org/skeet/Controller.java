@@ -19,12 +19,15 @@
 package org.skeet;
 
 
+import javafx.fxml.FXML;
+import javafx.stage.Stage;
+
 /**
  * A class the makes sure that the model and the views data are in sync
  * and handles any events in the view and updates model and view.
  */
 public class Controller {
-
+    private Stage stage;
     /** The GameManger object that holds all the data about the current game. */
     private GameManager theModel;
 
@@ -71,4 +74,5 @@ public class Controller {
         // Used this to help for the line below: https://stackoverflow.com/questions/33146167/javafx-binding-label-with-int-value
         theView.getLabelScore().textProperty().bind(this.theModel.scorePropertyProperty().asString());
     }
+
 }
