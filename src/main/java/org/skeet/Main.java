@@ -13,7 +13,7 @@ import java.io.IOException;
 /**
  * The main class where the skeet shooter game is run.
  */
-public class Main extends Application {
+public class Main extends Application implements Runnable {
 
     /** The game manager that stores all the data for this game. */
     private GameManager theModel;
@@ -24,11 +24,18 @@ public class Main extends Application {
     /** The controller that handles all the inputs and keeps the model and view up to date with each other. */
     private Controller theController;
 
+    private int numEntities;
+
+    private final int numThreads = 5;
+
+    private int currentNumThreads = 0;
+
     public void init() throws Exception {
         super.init();
         this.theModel = new GameManager();
         this.theView = new GameView(this.theModel);
         this.theController = new Controller(theModel, theView);
+        numEntities = theModel.getEntities().size();
     }
 
     public static void main(String[] args) {
@@ -71,10 +78,41 @@ public class Main extends Application {
 
         primaryStage.show();
 
-        AnimationTimer timer = new AnimationTimer() {
+        for(int i = 0; i < numThreads; i++) {
+            this.run();
+            currentNumThreads++;
+        }
+
+
+       /* AnimationTimer timer = new AnimationTimer() {
             @Override
             public void handle(long now) {
                 for(Entity entity: theModel.getEntities()) {
+                    entity.updatePosition();
+                }
+            }
+        };
+        timer.start();
+
+        */
+    }
+
+    public void run() {
+        int blockSize = numEntities / numThreads;
+        int start = currentNumThreads * (numEntities / numThreads);
+        System.out.printf("Starting thread with start: %d\n", start);
+        AnimationTimer timer = new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+                int end = start + blockSize - 1;
+                int currentNumEntities = theModel.getEntities().size();
+                if(start + blockSize - 1 > currentNumEntities) {
+                    end = currentNumEntities;
+                }
+                System.out.println("End: " + end);
+                System.out.println("Num Entities: " + currentNumEntities);
+                for(int i = start; i < end; i++) {
+                    Entity entity = theModel.getEntities().get(i);
                     entity.updatePosition();
                 }
             }
