@@ -86,11 +86,16 @@ public class GameManager {
         this.scoreProperty.set(newScore);
     }
 
+    /**
+     * Randomly create all the entities in the game.
+     */
     public void initEntities() {
         Random rand = new Random();
+        // Random create NUM_ENTITIES entities and add them to the entities array list
         for(int i = 0; i < NUM_ENTITIES; i++) {
             int entity = rand.nextInt(5);
 
+            // Generate a random starting position for the entity
             int posX = rand.nextInt(-100 * i -1, -50 *i);
             int posY = rand.nextInt(300, 1000);
             switch(entity) {

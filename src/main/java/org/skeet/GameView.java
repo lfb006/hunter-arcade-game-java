@@ -35,6 +35,8 @@ import java.util.ArrayList;
 
 /**
  * A class the creates the javafx scene graph for skeet shooter game.
+ *
+ * @author Alex Searle
  */
 public class GameView {
 
@@ -53,11 +55,8 @@ public class GameView {
     /** The pane that will act as our cursor */
     private Pane bullseyePane;
 
+    /** Array list of labels that will represent the entities in the scene */
     private ArrayList<Label> entities;
-
-    private final double X_VELOCITY = 0.40;
-    private  double yVelocity = -0.05;
-    private final double Y_ACCELERATION = 0.000025;
 
     /** The model that contains all the game information. */
     private GameManager theModel;
@@ -162,10 +161,20 @@ public class GameView {
         return lblScoreValue;
     }
 
+    /**
+     * Returns the pane that is acting as our cursor
+     *
+     * @return the bullseye pane
+     */
     public Pane getBullseyePane() {
         return bullseyePane;
     }
 
+    /**
+     * Returns the array list of labels that are representing the entities
+     *
+     * @return Array list of labels
+     */
     public ArrayList<Label> getEntities() {
         return entities;
     }

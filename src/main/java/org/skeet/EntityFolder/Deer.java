@@ -23,9 +23,23 @@ import org.skeet.EntityType;
 
 public class Deer extends Entity {
 
+    /** Points for a deer. */
+    public static final int POINTS = 5;
+
+    /** Starting x velocity for a deer. */
+    public static final double VELOCITY_X = 0.7;
+
+    /** Starting y velocity for a deer. */
+    public static final int VELOCITY_Y = 0;
+
+    /** The image name for a deer. */
+    public static final String IMAGE = "Deer 1.png";
+
+    /** The entity type for a deer. */
     private final EntityType type;
+
     public Deer(int posX, int posY) {
-        super(5, 0.7, 0, posX, posY, "Deer 1.png");
+        super(POINTS, VELOCITY_X, VELOCITY_Y, posX, posY, IMAGE);
         this.type = EntityType.DEER;
     }
 
@@ -34,6 +48,9 @@ public class Deer extends Entity {
         return type;
    }
 
+    /**
+     * Update the position of a deer.
+     */
    @Override
    public void updatePosition() {
        this.positionXProperty().set(this.getPositionX() + this.getVelocityX());

@@ -21,12 +21,30 @@ package org.skeet.EntityFolder;
 import org.skeet.Entity;
 import org.skeet.EntityType;
 
+/**
+ * A class encapsulating a yellow skeet in our game
+ *
+ * @author Alex Searle
+ */
 public class YellowSkeet extends Entity {
 
+    /** Points for a yellow skeet */
+    public static final int POINTS = 3;
+
+    /** Starting x velocity for a yellow skeet */
+    public static final double VELOCITY_X = 0.6;
+
+    /** Starting y velocity for a yellow skeet */
+    public static final double VELOCITY_Y = -0.03;
+
+    /** Image name for a yellow skeet */
+    public static final String IMAGE = "Skeet 1.png";
+
+    /** Entity type for a yellow skeet */
     private final EntityType type;
 
     public YellowSkeet(int posX, int posY) {
-        super(3, 0.6, -0.03, posX, posY, "Skeet 1.png");
+        super(POINTS, VELOCITY_X, VELOCITY_Y, posX, posY, IMAGE);
         this.type = EntityType.YELLOW_SKEET;
     }
 
@@ -35,9 +53,14 @@ public class YellowSkeet extends Entity {
         return type;
     }
 
+    /**
+     * Update the position for the yellow skeet
+     */
     @Override
     public void updatePosition() {
         this.positionXProperty().set(this.getPositionX() + this.getVelocityX());
+
+        // Make sure that the skeet doesn't start dropping until it is in frame
         if(this.getPositionX() > 0) {
             this.positionYProperty().set(this.getPositionY() + (this.getVelocityY() + Entity.GRAVITY));
             double newYVelocity = this.getVelocityY() + Entity.GRAVITY;

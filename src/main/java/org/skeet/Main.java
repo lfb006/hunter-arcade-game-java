@@ -2,16 +2,13 @@ package org.skeet;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import org.skeet.Menu.MenuController;
-
-import java.io.IOException;
 
 /**
  * The main class where the skeet shooter game is run.
+ *
+ * @author Alex Searle
  */
 public class Main extends Application implements Runnable {
 
@@ -24,12 +21,20 @@ public class Main extends Application implements Runnable {
     /** The controller that handles all the inputs and keeps the model and view up to date with each other. */
     private Controller theController;
 
+    /** Total number of entities in the scene at the launch of the scene */
     private int numEntities;
 
-    private final int numThreads = 5;
+    /** The total number of threads for the application to use */
+    private final int NUM_THREADS = 5;
 
+    /** The current number of running threads */
     private int currentNumThreads = 0;
 
+    /**
+     * Initialize all the model, view and controller need to run the application
+     *
+     * @throws Exception
+     */
     public void init() throws Exception {
         super.init();
         this.theModel = new GameManager();
@@ -78,39 +83,32 @@ public class Main extends Application implements Runnable {
 
         primaryStage.show();
 
-        for(int i = 0; i < numThreads; i++) {
+        for(int i = 0; i < NUM_THREADS; i++) {
             this.run();
             currentNumThreads++;
         }
-
-
-       /* AnimationTimer timer = new AnimationTimer() {
-            @Override
-            public void handle(long now) {
-                for(Entity entity: theModel.getEntities()) {
-                    entity.updatePosition();
-                }
-            }
-        };
-        timer.start();
-
-        */
     }
 
+    /**
+     * From the runnable interface. This function is used to thread the updating of the entities
+     * to help improve performance.
+     */
     public void run() {
-        int blockSize = numEntities / numThreads;
-        int start = currentNumThreads * (numEntities / numThreads);
-        System.out.printf("Starting thread with start: %d\n", start);
+        // Get the block size and start based of the current number of threads already running
+        int blockSize = numEntities / NUM_THREADS;
+        int start = currentNumThreads * (numEntities / NUM_THREADS);
+
+        // Animation Timer that runs the given code every frame
         AnimationTimer timer = new AnimationTimer() {
             @Override
             public void handle(long now) {
-                int end = start + blockSize - 1;
+                // Making sure that we don't index out of bounds
+                int end = start + blockSize;
                 int currentNumEntities = theModel.getEntities().size();
-                if(start + blockSize - 1 > currentNumEntities) {
+                if(start + blockSize > currentNumEntities) {
                     end = currentNumEntities;
                 }
-                System.out.println("End: " + end);
-                System.out.println("Num Entities: " + currentNumEntities);
+
                 for(int i = start; i < end; i++) {
                     Entity entity = theModel.getEntities().get(i);
                     entity.updatePosition();

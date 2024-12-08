@@ -21,12 +21,28 @@ package org.skeet.EntityFolder;
 import org.skeet.Entity;
 import org.skeet.EntityType;
 
+/**
+ * Encapsulates an eagle in the game.
+ */
 public class Eagle extends Entity {
 
+    /** Points for an eagle. */
+    public static final int POINTS = 7;
+
+    /** The starting x velocity for an eagle. */
+    public static final int VELOCITY_X = 1;
+
+    /** The starting y velocity for an eagle */
+    public static final double VELOCITY_Y = -0.075;
+
+    /** The image name for an eagle. */
+    public static final String IMAGE = "Eagle.png";
+
+    /** The entity type for an eagle. */
     private final EntityType type;
 
     public Eagle(int posX, int posY) {
-        super(7, 1, -0.075, posX, posY, "Eagle.png");
+        super(POINTS, VELOCITY_X, VELOCITY_Y, posX, posY, IMAGE);
         this.type = EntityType.EAGLE;
     }
 
@@ -34,8 +50,13 @@ public class Eagle extends Entity {
         return type;
     }
 
+    /**
+     * Updates the position of an eagle.
+     */
     public void updatePosition() {
         this.positionXProperty().set(this.getPositionX() + getVelocityX());
+
+        // Make sure that the skeet doesn't start dropping until it is in frame
         if(this.getPositionX() > 0) {
             this.positionYProperty().set(this.getPositionY() + (getVelocityY() + Entity.GRAVITY));
             double newYVelocity = this.getVelocityY() + Entity.GRAVITY;
