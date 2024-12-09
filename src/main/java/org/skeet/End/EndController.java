@@ -21,9 +21,13 @@ package org.skeet.End;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+import org.skeet.GameManager;
+import org.skeet.GameView;
 
 public class EndController {
 
@@ -48,6 +52,19 @@ public class EndController {
         assert lblScore != null : "fx:id=\"lblScore\" was not injected: check your FXML file 'end.fxml'.";
         assert txtfieldScore != null : "fx:id=\"txtfieldScore\" was not injected: check your FXML file 'end.fxml'.";
 
+    }
+    public void setScore(int score) {
+        // Display the score in the TextField
+        txtfieldScore.setText(String.valueOf(score));
+    }
+
+    @FXML
+    private void handlePlayAgainButton() {
+        GameManager gameManager = new GameManager();
+        GameView gameView = new GameView(gameManager);
+        Scene gameScene = new Scene(gameView.getRoot());
+        Stage stage = (Stage) btnPlayAgain.getScene().getWindow();
+        stage.setScene(gameScene);
     }
 
 }

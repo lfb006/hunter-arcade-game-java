@@ -20,7 +20,13 @@ package org.skeet;
 
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.skeet.End.EndController;
+
+import java.io.IOException;
 
 /**
  * A class the makes sure that the model and the views data are in sync
@@ -73,6 +79,18 @@ public class Controller {
         // TODO
         // Used this to help for the line below: https://stackoverflow.com/questions/33146167/javafx-binding-label-with-int-value
         theView.getLabelScore().textProperty().bind(this.theModel.scorePropertyProperty().asString());
+    }
+    private void switchToEndScene(Stage stage, int score) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/end.fxml"));
+            Parent root = loader.load();
+            EndController endController = loader.getController();
+            endController.setScore(score);
+            Scene endScene = new Scene(root);
+            stage.setScene(endScene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 }

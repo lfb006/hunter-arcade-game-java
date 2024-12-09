@@ -78,4 +78,11 @@ public class GameManager {
         int newScore = this.scoreProperty.get() + 1;
         this.scoreProperty.set(newScore);
     }
+
+    // Switch to end scene when the game is over
+//    int finalScore = gameManager.getScoreProperty();
+//    Stage currentStage = (Stage) someNode.getScene().getWindow();
+//    switchToEndScene(currentStage, finalScore);
+
+
 }

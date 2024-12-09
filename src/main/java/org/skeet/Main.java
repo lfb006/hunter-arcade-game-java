@@ -38,15 +38,15 @@ public class Main extends Application {
     public void start(Stage primaryStage) {
         Scene scene = null;
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("menu.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/menu.fxml"));
             Parent root = loader.load();
             scene = new Scene(root);
 
-            primaryStage.setTitle("SKEET");
+            primaryStage.setTitle("Menu");
             primaryStage.setResizable(false);
             primaryStage.setScene(scene);
-            primaryStage.setHeight(1024);
-            primaryStage.setWidth(1792);
+            primaryStage.setHeight(418);
+            primaryStage.setWidth(600);
             primaryStage.show();
 
             MenuController controller = loader.getController();

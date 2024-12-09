@@ -56,9 +56,6 @@ public class MenuController {
 
     }
 
-    @FXML
-    private Button playButton;
-
 
 
     @FXML
@@ -66,8 +63,7 @@ public class MenuController {
         GameManager gameManager = new GameManager();
         GameView gameView = new GameView(gameManager);
         Scene gameScene = new Scene(gameView.getRoot());
-
-        Stage stage = (Stage) playButton.getScene().getWindow();
+        Stage stage = (Stage) btnPlay.getScene().getWindow();
         stage.setScene(gameScene);
     }
 
