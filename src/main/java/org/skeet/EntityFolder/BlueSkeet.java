@@ -19,16 +19,50 @@
 package org.skeet.EntityFolder;
 
 import org.skeet.Entity;
+import org.skeet.EntityType;
 
-class BlueSkeet extends Entity {
-    public BlueSkeet() {
-        this.point = 1;
-        this.speed = 1;
-        this.isHit = false;
+/**
+ * Encapsulates a blue skeet in the game.
+ */
+public class BlueSkeet extends Entity {
+
+    /** Points for a blue skeet. */
+    public static final int POINTS = 1;
+
+    /** The starting x velocity for a blue skeet. */
+    public static final double VELOCITY_X = 0.5;
+
+    /** The starting y velocity for a blue skeet. */
+    public static final double VELOCITY_Y = -0.01;
+
+    /** The image name for a blue skeet. */
+    public static final String IMAGE = "Skeet 1.png";
+
+    /** The entity type for a blue skeet. */
+    private final EntityType type;
+
+    public BlueSkeet(int posX, int posY) {
+        super(POINTS, VELOCITY_X, VELOCITY_Y, posX, posY, IMAGE);
+        this.type = EntityType.BLUE_SKEET;
     }
 
     @Override
-    public void hasBeenHit() {
-        this.isHit = true;
+    public EntityType getType() {
+        return this.type;
+    }
+
+    /**
+     * Updates the position for a blue skeet.
+     */
+    @Override
+    public void updatePosition() {
+        this.positionXProperty().set(this.getPositionX() + this.getVelocityX());
+
+        // Make sure that the skeet doesn't start dropping until it is in frame
+        if(this.getPositionX() > 0) {
+            this.positionYProperty().set(this.getPositionY() + (this.getVelocityY() + Entity.GRAVITY));
+            double newYVelocity = this.getVelocityY() + Entity.GRAVITY;
+            this.setVelocityY(newYVelocity);
+        }
     }
 }

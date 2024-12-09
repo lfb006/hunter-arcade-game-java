@@ -19,18 +19,16 @@
 package org.skeet;
 
 
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
-import org.skeet.End.EndController;
+import javafx.scene.control.Label;
 
-import java.io.IOException;
+import javafx.fxml.FXML;
+import javafx.stage.Stage;
 
 /**
  * A class the makes sure that the model and the views data are in sync
  * and handles any events in the view and updates model and view.
+ *
+ * @author Alex Searle
  */
 public class Controller {
     private Stage stage;
@@ -69,7 +67,26 @@ public class Controller {
             this.theView.getBullseyePane().setPrefSize(100, 100);
         });
 
+        // Continue to move the cursor even if it is dragged
         this.theView.getRoot().setOnMouseDragged(this.theView.getRoot().getOnMouseMoved());
+
+        // Set up the event handler for one of the entities is shot
+        for(int i = 0; i < theView.getEntities().size(); i++) {
+            Label skeetView =  theView.getEntities().get(i);
+            skeetView.setOnMouseClicked(event -> {
+                int indexOfSkeet = theView.getEntities().indexOf(skeetView);
+                Entity skeetModel = theModel.getEntities().get(indexOfSkeet);
+                Label skeetLabel = theView.getEntities().get(indexOfSkeet);
+                if (skeetModel.isHit() == false) {
+                    theModel.updateScore(skeetModel.getPoints());
+                    skeetModel.hasBeenHit();
+                }
+                theView.getEntities().remove(indexOfSkeet);
+                theModel.getEntities().remove(indexOfSkeet);
+                theView.getRoot().getChildren().remove(skeetLabel);
+            });
+        }
+
     }
 
     /**
@@ -79,18 +96,13 @@ public class Controller {
         // TODO
         // Used this to help for the line below: https://stackoverflow.com/questions/33146167/javafx-binding-label-with-int-value
         theView.getLabelScore().textProperty().bind(this.theModel.scorePropertyProperty().asString());
-    }
-    private void switchToEndScene(Stage stage, int score) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/end.fxml"));
-            Parent root = loader.load();
-            EndController endController = loader.getController();
-            endController.setScore(score);
-            Scene endScene = new Scene(root);
-            stage.setScene(endScene);
-        } catch (IOException e) {
-            e.printStackTrace();
+
+        // Set up the bindings for the location of the entities so that they move across the scene
+        for(int i = 0; i < theModel.getEntities().size(); i++) {
+            Label skeetView = theView.getEntities().get(i);
+            Entity skeetModel = theModel.getEntities().get(i);
+            skeetView.layoutXProperty().bind(skeetModel.positionXProperty());
+            skeetView.layoutYProperty().bind(skeetModel.positionYProperty());
         }
     }
-
 }

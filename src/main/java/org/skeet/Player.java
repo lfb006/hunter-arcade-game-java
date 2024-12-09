@@ -26,27 +26,36 @@ package org.skeet;
 public class Player {
     private String name;
     private int ammoLeft;
+    private Gun equippedGun;
 
     //New gun
     private Gun gun;
 
     /**
-     * Constructor for Player.
+     * Constructor for Player
      *
      * @param name the players name
-     * @param ammoLeft the ammo left in chamber
+     * @param initialAmmo the ammo in chamber
+     * @param equippedGun The current gun in use by the player
      */
-    public Player(String name, int ammoLeft) {
+    public Player(String name, Gun equippedGun, int initialAmmo) {
         this.name = name;
-        this.ammoLeft = ammoLeft;
+        this.equippedGun = equippedGun;
+        this.ammoLeft = initialAmmo;
     }
 
     /**
      * Player fires the gun.
      */
     public void shoot(){
-        gun.fire();
-        ammoLeft --;
+        equippedGun.fire();
+    }
+
+    /**
+     * Method to reload gun.
+     */
+    public void reloadGun() {
+        this.ammoLeft = equippedGun.getMagazineCap();
     }
 
     /** Getters and setters for attributes*/

@@ -20,13 +20,18 @@ package org.skeet;
 
 import javafx.beans.property.Property;
 import javafx.beans.property.SimpleIntegerProperty;
+import org.skeet.EntityFolder.*;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 /**
  * Encapsulates the data of the current game and controls the game flow.
  */
 public class GameManager {
+
+    /** The number of Entities in the game */
+    private final int NUM_ENTITIES = 50;
 
     /** The property that stores the current score of the game. */
     private SimpleIntegerProperty scoreProperty;
@@ -39,6 +44,8 @@ public class GameManager {
 
     public GameManager() {
         this.scoreProperty = new SimpleIntegerProperty(0);
+        entities = new ArrayList<>();
+        initEntities();
     }
 
     public void setScore(int score) {
@@ -74,15 +81,40 @@ public class GameManager {
     /**
      * Increase the score by one.
      */
-    public void incrementScore() {
-        int newScore = this.scoreProperty.get() + 1;
+    public void updateScore(int score) {
+        int newScore = this.scoreProperty.get() + score;
         this.scoreProperty.set(newScore);
     }
 
-    // Switch to end scene when the game is over
-//    int finalScore = gameManager.getScoreProperty();
-//    Stage currentStage = (Stage) someNode.getScene().getWindow();
-//    switchToEndScene(currentStage, finalScore);
+    /**
+     * Randomly create all the entities in the game.
+     */
+    public void initEntities() {
+        Random rand = new Random();
+        // Random create NUM_ENTITIES entities and add them to the entities array list
+        for(int i = 0; i < NUM_ENTITIES; i++) {
+            int entity = rand.nextInt(5);
 
-
+            // Generate a random starting position for the entity
+            int posX = rand.nextInt(-100 * i -1, -50 *i);
+            int posY = rand.nextInt(300, 1000);
+            switch(entity) {
+                case 0:
+                    entities.add(new BlueSkeet(posX, posY));
+                    break;
+                case 1:
+                    entities.add(new RedSkeet(posX, posY));
+                    break;
+                case 2:
+                    entities.add(new YellowSkeet(posX, posY));
+                    break;
+                case 3:
+                    entities.add(new Deer(posX, posY));
+                    break;
+                case 4:
+                    entities.add(new Eagle(posX, posY));
+                    break;
+            }
+        }
+    }
 }
