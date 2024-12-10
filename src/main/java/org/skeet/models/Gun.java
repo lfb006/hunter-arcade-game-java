@@ -33,6 +33,8 @@ abstract class Gun {
      * @param timeBetweenShots amount of time between shots
      * @param reloadTime amount of time it takes to reload
      * @param ammoLeftInChamber amount of ammo left in the gun's chamber
+     *
+     * @author - Luis Barrios.
      */
     public Gun(int magazinecap, double timeBetweenShots, double reloadTime, int ammoLeftInChamber) {
         this.MAGAZINECAP = magazinecap;
@@ -43,32 +45,40 @@ abstract class Gun {
 
     /**
      * Gun fires amd looses ammo.
+     *
+     * @author - Luis Barrios.
      */
     public void fire(){
         this.ammoLeftInChamber --;
     }
 
     /**
-     * Method to check if gun can shoot
-     * @return true if gun can shoot, false if not
+     * Method to check if gun can shoot.
+     *
+     * @return true if gun can shoot, false if not.
+     *
+     * @author - Luis Barrios.
      */
     public boolean canShoot() {
         return ammoLeftInChamber > 0;
     }
 
     /**
-     * Method to reload gun
+     * Method to reload gun.
      */
     public void reload() {
         ammoLeftInChamber = MAGAZINECAP;
     }
 
-    /** Getters and setters for various attributes */
-    public int getMagazineCap() {return MAGAZINECAP;}
-    public double getReloadTime() {return reloadTime;}
+    /** Getters and setters for various attributes
+     *
+     * @author - Luis Barrios.
+     */
+    public int getMagazineCap() { return MAGAZINECAP;}
+    public double getReloadTime() { return reloadTime;}
     public void setReloadTime(double reloadTime) {this.reloadTime = reloadTime;}
-    public int getAmmoLeftInChamber() {return ammoLeftInChamber;}
+    public int getAmmoLeftInChamber() { return ammoLeftInChamber;}
     public void setAmmoLeftInChamber(int ammoLeftInChamber) {this.ammoLeftInChamber = ammoLeftInChamber;}
-    public double getTimeBetweenShots() {return timeBetweenShots;}
+    public double getTimeBetweenShots() { return timeBetweenShots;}
     public void setTimeBetweenShots(double timeBetweenShots) {this.timeBetweenShots = timeBetweenShots;}
 }
