@@ -26,12 +26,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import org.skeet.models.GameManager;
 import org.skeet.GameView;
+import org.skeet.models.GameManager;
 
-/**
+/** klk.
  * Controller class for the End screen of the game.
  * This class handles displaying the player's score and allowing the player to restart the game.
+ *
  * @author Jameson McParland
  */
 public class EndController {
@@ -57,9 +58,12 @@ public class EndController {
      */
     @FXML
     void initialize() {
-        assert btnPlayAgain != null : "fx:id=\"btnPlayAgain\" was not injected: check your FXML file 'end.fxml'.";
-        assert lblScore != null : "fx:id=\"lblScore\" was not injected: check your FXML file 'end.fxml'.";
-        assert txtfieldScore != null : "fx:id=\"txtfieldScore\" was not injected: check your FXML file 'end.fxml'.";
+        assert btnPlayAgain != null : "fx:id=\"btnPlayAgain\" was not injected: " +
+                "check your FXML file 'end.fxml'.";
+        assert lblScore != null : "fx:id=\"lblScore\" was not injected: " +
+                "check your FXML file 'end.fxml'.";
+        assert txtfieldScore != null : "fx:id=\"txtfieldScore\" was not " +
+                "injected: check your FXML file 'end.fxml'.";
     }
 
     /**
@@ -86,4 +90,3 @@ public class EndController {
         stage.setScene(gameScene);
     }
 }
-
