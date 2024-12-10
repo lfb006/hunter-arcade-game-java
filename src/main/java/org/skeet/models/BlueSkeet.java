@@ -16,6 +16,7 @@
  *
  * ****************************************
  */
+
 package org.skeet.models;
 
 /**
@@ -56,10 +57,12 @@ public class BlueSkeet extends Entity {
         this.positionXProperty().set(this.getPositionX() + this.getVelocityX());
 
         // Make sure that the skeet doesn't start dropping until it is in frame
-        if(this.getPositionX() > 0) {
-            this.positionYProperty().set(this.getPositionY() + (this.getVelocityY() + Entity.GRAVITY));
-            double newYVelocity = this.getVelocityY() + Entity.GRAVITY;
-            this.setVelocityY(newYVelocity);
+        if (this.getPositionX() > 0) {
+            this.positionYProperty().set(this.getPositionY()
+                    + (this.getVelocityY() + Entity.GRAVITY));
+
+            double newVelocityY = this.getVelocityY() + Entity.GRAVITY;
+            this.setVelocityY(newVelocityY);
         }
     }
 }
