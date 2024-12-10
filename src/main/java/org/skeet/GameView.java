@@ -124,9 +124,9 @@ public class GameView {
         // Set up a blank cursor so we can make the bullseye bigger
         // Created with help from:
         // https://stackoverflow.com/questions/21894882/how-to-create-custom-cursor-in-javafx
-        Image cursorImage = new Image(this.getClass().
-                getClassLoader().
-                getResourceAsStream("Empty.png"));
+        Image cursorImage = new Image(this.getClass()
+                .getClassLoader()
+                .getResourceAsStream("Empty.png"));
 
         root.setCursor(new ImageCursor(cursorImage));
 
