@@ -21,22 +21,23 @@ public class Main extends Application implements Runnable {
     /** The view that we display to the user. */
     private GameView theView;
 
-    /** The controller that handles all the inputs and keeps the model and view up to date with each other. */
+    /** The controller that handles all the inputs and keeps
+     * the model and view up to date with each other. */
     private GameController theController;
 
-    /** Total number of entities in the scene at the launch of the scene */
+    /** Total number of entities in the scene at the launch of the scene. */
     private int numEntities;
 
-    /** The total number of threads for the application to use */
+    /** The total number of threads for the application to use. */
     private final int NUM_THREADS = 5;
 
-    /** The current number of running threads */
+    /** The current number of running threads. */
     private int currentNumThreads = 0;
 
     /**
-     * Initialize all the model, view and controller need to run the application
+     * Initialize all the model, view and controller need to run the application.
      *
-     * @throws Exception
+     * @throws Exception if the initialization fails.
      */
     public void init() throws Exception {
         super.init();
@@ -52,23 +53,23 @@ public class Main extends Application implements Runnable {
 
     @Override
     public void start(Stage primaryStage) {
-//        Scene scene1 = null;
-//        try {
-//            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/menu.fxml"));
-//            Parent root = loader.load();
-//            scene1 = new Scene(root);
-//
-//            primaryStage.setTitle("Menu");
-//            primaryStage.setScene(scene1);
-//            primaryStage.setHeight(424);
-//            primaryStage.setWidth(600);
-//            primaryStage.show();
-//
-//            MenuController controller = loader.getController();
-//
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
+        //        Scene scene1 = null;
+        //        try {
+        //            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/menu.fxml"));
+        //            Parent root = loader.load();
+        //            scene1 = new Scene(root);
+        //
+        //            primaryStage.setTitle("Menu");
+        //            primaryStage.setScene(scene1);
+        //            primaryStage.setHeight(424);
+        //            primaryStage.setWidth(600);
+        //            primaryStage.show();
+        //
+        //            MenuController controller = loader.getController();
+        //
+        //        } catch (IOException e) {
+        //            e.printStackTrace();
+        //        }
 
         Scene scene = new Scene(theView.getRoot());
         primaryStage.setTitle("SKEET");
@@ -78,14 +79,14 @@ public class Main extends Application implements Runnable {
         primaryStage.setWidth(1792);
         primaryStage.show();
 
-         // Add css styling to the scene graph
+        // Add css styling to the scene graph
         this.theView.getRoot().getStyleClass().add("root");
         this.theView.getBullseyePane().getStyleClass().add("bullseye");
         scene.getStylesheets().add(getClass().getResource("/GameView.css").toExternalForm());
 
         primaryStage.show();
 
-        for(int i = 0; i < NUM_THREADS; i++) {
+        for (int i = 0; i < NUM_THREADS; i++) {
             this.run();
             currentNumThreads++;
         }
@@ -107,11 +108,11 @@ public class Main extends Application implements Runnable {
                 // Making sure that we don't index out of bounds
                 int end = start + blockSize;
                 int currentNumEntities = theModel.getEntities().size();
-                if(start + blockSize > currentNumEntities) {
+                if (start + blockSize > currentNumEntities) {
                     end = currentNumEntities;
                 }
 
-                for(int i = start; i < end; i++) {
+                for (int i = start; i < end; i++) {
                     Entity entity = theModel.getEntities().get(i);
                     entity.updatePosition();
                 }
