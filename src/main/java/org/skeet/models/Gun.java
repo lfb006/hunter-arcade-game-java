@@ -17,11 +17,12 @@
  *
  * ****************************************
  */
+
 package org.skeet.models;
 
 abstract class Gun {
     /** Initialize attributes */
-    private final int MAGAZINECAP;
+    private final int Magazine_Cap;
     private double reloadTime;
     private int ammoLeftInChamber;
     private double timeBetweenShots;
@@ -36,8 +37,9 @@ abstract class Gun {
      *
      * @author - Luis Barrios.
      */
-    public Gun(int magazinecap, double timeBetweenShots, double reloadTime, int ammoLeftInChamber) {
-        this.MAGAZINECAP = magazinecap;
+    public Gun(int magazinecap, double timeBetweenShots,
+               double reloadTime, int ammoLeftInChamber) {
+        this.Magazine_Cap = magazinecap;
         this.timeBetweenShots = timeBetweenShots;
         this.reloadTime = reloadTime;
         this.ammoLeftInChamber = ammoLeftInChamber;
@@ -50,7 +52,7 @@ abstract class Gun {
      */
     public void fire() {
         this.ammoLeftInChamber --;
-     }
+    }
 
     /**
      * Method to check if gun can shoot.
@@ -67,24 +69,38 @@ abstract class Gun {
      * Method to reload gun.
      */
     public void reload() {
-        ammoLeftInChamber = MAGAZINECAP;
+        ammoLeftInChamber = Magazine_Cap;
     }
 
     /** Getters and setters for various attributes
      *
      * @author - Luis Barrios.
      */
-    public int getMagazineCap() { return MAGAZINECAP; }
+    public int getMagazineCap() {
+        return Magazine_Cap;
+    }
 
-    public double getReloadTime() { return reloadTime; }
+    public double getReloadTime() {
+        return reloadTime;
+    }
 
-    public void setReloadTime(double reloadTime) { this.reloadTime = reloadTime; }
+    public void setReloadTime(double reloadTime) {
+        this.reloadTime = reloadTime;
+    }
 
-    public int getAmmoLeftInChamber() { return ammoLeftInChamber; }
+    public int getAmmoLeftInChamber() {
+        return ammoLeftInChamber;
+    }
 
-    public void setAmmoLeftInChamber(int ammoLeftInChamber) { this.ammoLeftInChamber = ammoLeftInChamber; }
+    public void setAmmoLeftInChamber(int ammoLeftInChamber) {
+        this.ammoLeftInChamber = ammoLeftInChamber;
+    }
 
-    public double getTimeBetweenShots() { return timeBetweenShots; }
+    public double getTimeBetweenShots() {
+        return timeBetweenShots;
+    }
 
-    public void setTimeBetweenShots(double timeBetweenShots) { this.timeBetweenShots = timeBetweenShots; }
+    public void setTimeBetweenShots(double timeBetweenShots) {
+        this.timeBetweenShots = timeBetweenShots;
+    }
 }
