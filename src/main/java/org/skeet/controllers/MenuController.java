@@ -55,7 +55,8 @@ public class MenuController {
      */
     @FXML
     void initialize() {
-        assert btnPlay != null : "fx:id=\"btnPlay\" was not injected: check your FXML file 'menu.fxml'.";
+        assert btnPlay != null : "fx:id=\"btnPlay\" was not injected: check your"
+                + " FXML file 'menu.fxml'.";
     }
 
     /**

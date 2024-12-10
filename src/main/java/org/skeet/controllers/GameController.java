@@ -104,8 +104,10 @@ public class GameController {
      */
     public void initBindings() {
         // TODO
-        // Used this to help for the line below: https://stackoverflow.com/questions/33146167/javafx-binding-label-with-int-value
-        theView.getLabelScore().textProperty().bind(this.theModel.scorePropertyProperty().asString());
+        // Used this to help for the line below:
+        // https://stackoverflow.com/questions/33146167/javafx-binding-label-with-int-value
+        theView.getLabelScore().textProperty().bind(this.theModel.scorePropertyProperty().
+                asString());
 
         // Set up the bindings for the location of the entities so that they move across the scene
         for(int i = 0; i < theModel.getEntities().size(); i++) {
