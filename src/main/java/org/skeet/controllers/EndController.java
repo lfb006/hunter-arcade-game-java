@@ -16,6 +16,7 @@
  *
  * ****************************************
  */
+
 package org.skeet.controllers;
 
 import java.net.URL;
@@ -55,21 +56,25 @@ public class EndController {
     /**
      * Method automatically called after the FXML file is loaded.
      * Ensures that all required FXML elements are properly injected.
+     *
+     * @author Jameson McParland
      */
     @FXML
     void initialize() {
-        assert btnPlayAgain != null : "fx:id=\"btnPlayAgain\" was not injected: " +
-                "check your FXML file 'end.fxml'.";
-        assert lblScore != null : "fx:id=\"lblScore\" was not injected: " +
-                "check your FXML file 'end.fxml'.";
-        assert txtfieldScore != null : "fx:id=\"txtfieldScore\" was not " +
-                "injected: check your FXML file 'end.fxml'.";
+        assert btnPlayAgain != null : "fx:id=\"btnPlayAgain\" was not injected: "
+                + "check your FXML file 'end.fxml'.";
+        assert lblScore != null : "fx:id=\"lblScore\" was not injected: "
+                + "check your FXML file 'end.fxml'.";
+        assert txtfieldScore != null : "fx:id=\"txtfieldScore\" was not "
+                + "injected: check your FXML file 'end.fxml'.";
     }
 
     /**
      * Sets the player's score to be displayed on the End screen.
      *
      * @param score The score to display.
+     *
+     * @author Jameson McParland
      */
     public void setScore(int score) {
         // Display the score in the TextField
@@ -80,6 +85,8 @@ public class EndController {
      * Handles the "Play Again" button click event.
      * Restarts the game by initializing a new GameManager and GameView,
      * and sets the new game scene in the current stage.
+     *
+     * @author Jameson McParland
      */
     @FXML
     private void handlePlayAgainButton() {
