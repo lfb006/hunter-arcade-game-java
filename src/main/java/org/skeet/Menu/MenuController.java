@@ -33,6 +33,7 @@ import org.skeet.GameView;
 /**
  * Controller class for the game's main menu screen.
  * Handles user interaction on the menu, including starting the game.
+ * @author Jameson McParland
  */
 public class MenuController {
 

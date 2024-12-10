@@ -32,6 +32,7 @@ import org.skeet.GameView;
 /**
  * Controller class for the End screen of the game.
  * This class handles displaying the player's score and allowing the player to restart the game.
+ * @author Jameson McParland
  */
 public class EndController {
 
