@@ -12,19 +12,23 @@
  * Package: org.skeet
  * Class: GameManager
  *
- * Description: Class that manages several aspects of the game, such as the score entities and who the player is.
+ * Description: Class that manages several aspects of the game,
+ * such as the score entities and who the player is.
  *
  * ****************************************
  */
-package org.skeet.models;
 
-import javafx.beans.property.SimpleIntegerProperty;
+package org.skeet.models;
 
 import java.util.ArrayList;
 import java.util.Random;
+import javafx.beans.property.SimpleIntegerProperty;
+
 
 /**
  * Encapsulates the data of the current game and controls the game flow.
+ *
+ * @author Alex Searle
  */
 public class GameManager {
 
@@ -40,6 +44,10 @@ public class GameManager {
     /** All the entities that are currently in the game. */
     private ArrayList<Entity> entities;
 
+    /**
+     * Initialize the game manager with a score of zero and an empty list of entities
+     * then populate the entities.
+     */
     public GameManager() {
         this.scoreProperty = new SimpleIntegerProperty(0);
         entities = new ArrayList<>();
@@ -81,7 +89,7 @@ public class GameManager {
      * Increase the score by one.
      */
     public void updateScore(int score) {
-        if(score > 0) {
+        if (score > 0) {
             int newScore = this.scoreProperty.get() + score;
             this.scoreProperty.set(newScore);
         }
@@ -93,28 +101,30 @@ public class GameManager {
     public void initEntities() {
         Random rand = new Random();
         // Random create NUM_ENTITIES entities and add them to the entities array list
-        for(int i = 0; i < NUM_ENTITIES; i++) {
+        for (int i = 0; i < NUM_ENTITIES; i++) {
             int entity = rand.nextInt(5);
 
             // Generate a random starting position for the entity
-            int posX = rand.nextInt(-100 * i -1, -50 *i);
+            int posX = rand.nextInt(-100 * i - 1, -50 * i);
             int posY = rand.nextInt(300, 1000);
-            switch(entity) {
-                case 0:
-                    entities.add(new BlueSkeet(posX, posY));
-                    break;
-                case 1:
-                    entities.add(new RedSkeet(posX, posY));
-                    break;
-                case 2:
-                    entities.add(new YellowSkeet(posX, posY));
-                    break;
-                case 3:
-                    entities.add(new Deer(posX, posY));
-                    break;
-                case 4:
-                    entities.add(new Eagle(posX, posY));
-                    break;
+            switch (entity) {
+              case 0:
+                  entities.add(new BlueSkeet(posX, posY));
+                  break;
+              case 1:
+                  entities.add(new RedSkeet(posX, posY));
+                  break;
+              case 2:
+                  entities.add(new YellowSkeet(posX, posY));
+                  break;
+              case 3:
+                  entities.add(new Deer(posX, posY));
+                  break;
+              case 4:
+                  entities.add(new Eagle(posX, posY));
+                  break;
+              default:
+                  break;
             }
         }
     }
