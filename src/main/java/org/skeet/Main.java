@@ -2,8 +2,13 @@ package org.skeet;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.skeet.Menu.MenuController;
+
+import java.io.IOException;
 
 /**
  * The main class where the skeet shooter game is run.
@@ -49,16 +54,15 @@ public class Main extends Application implements Runnable {
 
     @Override
     public void start(Stage primaryStage) {
-        /*Scene scene = null;
+        Scene scene1 = null;
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/menu.fxml"));
             Parent root = loader.load();
-            scene = new Scene(root);
+            scene1 = new Scene(root);
 
             primaryStage.setTitle("Menu");
-            primaryStage.setResizable(false);
-            primaryStage.setScene(scene);
-            primaryStage.setHeight(418);
+            primaryStage.setScene(scene1);
+            primaryStage.setHeight(424);
             primaryStage.setWidth(600);
             primaryStage.show();
 
@@ -66,22 +70,22 @@ public class Main extends Application implements Runnable {
 
         } catch (IOException e) {
             e.printStackTrace();
-        } */
+        }
 
-        Scene scene = new Scene(theView.getRoot());
-        primaryStage.setTitle("SKEET");
-        primaryStage.setResizable(false);
-        primaryStage.setScene(scene);
-        primaryStage.setHeight(1024);
-        primaryStage.setWidth(1792);
-        primaryStage.show();
-
-        // Add css styling to the scene graph
-        this.theView.getRoot().getStyleClass().add("root");
-        this.theView.getBullseyePane().getStyleClass().add("bullseye");
-        scene.getStylesheets().add(getClass().getResource("/GameView.css").toExternalForm());
-
-        primaryStage.show();
+//        Scene scene = new Scene(theView.getRoot());
+//        primaryStage.setTitle("SKEET");
+//        primaryStage.setResizable(false);
+//        primaryStage.setScene(scene);
+//        primaryStage.setHeight(1024);
+//        primaryStage.setWidth(1792);
+//        primaryStage.show();
+//
+//         // Add css styling to the scene graph
+//        this.theView.getRoot().getStyleClass().add("root");
+//        this.theView.getBullseyePane().getStyleClass().add("bullseye");
+//        scene.getStylesheets().add(getClass().getResource("/GameView.css").toExternalForm());
+//
+//        primaryStage.show();
 
         for(int i = 0; i < NUM_THREADS; i++) {
             this.run();
