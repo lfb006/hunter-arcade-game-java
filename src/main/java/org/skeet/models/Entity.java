@@ -16,7 +16,7 @@
  *
  * ****************************************
  */
-package org.skeet;
+package org.skeet.models;
 
 import javafx.beans.property.SimpleDoubleProperty;
 

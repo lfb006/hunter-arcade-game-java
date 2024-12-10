@@ -16,7 +16,7 @@
  *
  * ****************************************
  */
-package org.skeet.End;
+package org.skeet.controllers;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -26,7 +26,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import org.skeet.GameManager;
+import org.skeet.models.GameManager;
 import org.skeet.GameView;
 
 /**

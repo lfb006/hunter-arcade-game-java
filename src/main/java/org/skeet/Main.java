@@ -2,13 +2,11 @@ package org.skeet;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import org.skeet.Menu.MenuController;
-
-import java.io.IOException;
+import org.skeet.controllers.GameController;
+import org.skeet.models.Entity;
+import org.skeet.models.GameManager;
 
 /**
  * The main class where the skeet shooter game is run.
@@ -24,7 +22,7 @@ public class Main extends Application implements Runnable {
     private GameView theView;
 
     /** The controller that handles all the inputs and keeps the model and view up to date with each other. */
-    private Controller theController;
+    private GameController theController;
 
     /** Total number of entities in the scene at the launch of the scene */
     private int numEntities;
@@ -44,7 +42,7 @@ public class Main extends Application implements Runnable {
         super.init();
         this.theModel = new GameManager();
         this.theView = new GameView(this.theModel);
-        this.theController = new Controller(theModel, theView);
+        this.theController = new GameController(theModel, theView);
         numEntities = theModel.getEntities().size();
     }
 

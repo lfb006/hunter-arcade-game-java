@@ -2,6 +2,7 @@ package org.skeet;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.skeet.models.GameManager;
 
 import static org.junit.jupiter.api.Assertions.*;
 

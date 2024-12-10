@@ -16,10 +16,7 @@
  *
  * ****************************************
  */
-package org.skeet.EntityFolder;
-
-import org.skeet.Entity;
-import org.skeet.EntityType;
+package org.skeet.models;
 
 public class Deer extends Entity {
 

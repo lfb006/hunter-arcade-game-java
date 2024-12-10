@@ -16,10 +16,8 @@
  * Test cases for the red skeet class
  * ****************************************
  */
-package org.skeet.EntityFolder;
+package org.skeet.models;
 import org.junit.jupiter.api.Test;
-import org.skeet.EntityFolder.RedSkeet;
-import org.skeet.EntityType;
 
 
 import static org.junit.jupiter.api.Assertions.*;

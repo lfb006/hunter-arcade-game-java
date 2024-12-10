@@ -1,4 +1,4 @@
-package org.skeet;
+package org.skeet.models;
 
 public enum EntityType {
     BLUE_SKEET,

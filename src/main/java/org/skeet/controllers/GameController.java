@@ -16,13 +16,15 @@
  *
  * ****************************************
  */
-package org.skeet;
+package org.skeet.controllers;
 
 
 import javafx.scene.control.Label;
 
-import javafx.fxml.FXML;
 import javafx.stage.Stage;
+import org.skeet.GameView;
+import org.skeet.models.Entity;
+import org.skeet.models.GameManager;
 
 /**
  * A class the makes sure that the model and the views data are in sync
@@ -30,7 +32,7 @@ import javafx.stage.Stage;
  *
  * @author Alex Searle
  */
-public class Controller {
+public class GameController {
     private Stage stage;
     /** The GameManger object that holds all the data about the current game. */
     private GameManager theModel;
@@ -38,7 +40,7 @@ public class Controller {
     /** The view that is displayed to the user playing the game. */
     private GameView theView;
 
-    public Controller(GameManager theModel, GameView theView) {
+    public GameController(GameManager theModel, GameView theView) {
         this.theModel = theModel;
         this.theView = theView;
 

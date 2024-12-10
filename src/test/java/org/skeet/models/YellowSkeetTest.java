@@ -16,9 +16,8 @@
  * Test cases for the Yellow Skeet
  * ****************************************
  */
-package org.skeet.EntityFolder;
+package org.skeet.models;
 import org.junit.jupiter.api.Test;
-import org.skeet.EntityType;
 
 import static org.junit.jupiter.api.Assertions.*;
 

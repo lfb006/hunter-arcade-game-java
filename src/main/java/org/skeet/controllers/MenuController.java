@@ -16,18 +16,15 @@
  *
  * ****************************************
  */
-package org.skeet.Menu;
+package org.skeet.controllers;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
-import org.skeet.GameManager;
+import org.skeet.models.GameManager;
 import org.skeet.GameView;
 
 /**

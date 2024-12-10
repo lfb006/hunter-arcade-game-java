@@ -16,10 +16,9 @@
  *
  * ****************************************
  */
-package org.skeet;
+package org.skeet.models;
 
 import javafx.beans.property.SimpleIntegerProperty;
-import org.skeet.EntityFolder.*;
 
 import java.util.ArrayList;
 import java.util.Random;

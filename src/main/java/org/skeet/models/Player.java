@@ -16,7 +16,7 @@
  *
  * ****************************************
  */
-package org.skeet;
+package org.skeet.models;
 
 /**
  * Player class that hold methods and attributes that a

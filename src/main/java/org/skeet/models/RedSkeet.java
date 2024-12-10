@@ -16,10 +16,7 @@
  *
  * ****************************************
  */
-package org.skeet.EntityFolder;
-
-import org.skeet.Entity;
-import org.skeet.EntityType;
+package org.skeet.models;
 
 /**
  * Encapsulates a red skeet in our game.

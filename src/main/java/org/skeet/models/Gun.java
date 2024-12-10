@@ -17,7 +17,7 @@
  *
  * ****************************************
  */
-package org.skeet;
+package org.skeet.models;
 
 abstract class Gun {
     /** Initialize attributes */
