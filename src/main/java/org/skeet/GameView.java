@@ -19,7 +19,7 @@
 
 package org.skeet;
 
-
+import java.util.ArrayList;
 import javafx.scene.ImageCursor;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -31,7 +31,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import org.skeet.models.Entity;
 import org.skeet.models.EntityType;
-import java.util.ArrayList;
 import org.skeet.models.GameManager;
 
 
@@ -150,7 +149,7 @@ public class GameView {
                   imageView.setFitHeight(40);
                   imageView.setFitWidth(40);
                   break;
-            default:
+              default:
                   imageView.setFitHeight(20);
                   imageView.setFitWidth(20);
                   break;
