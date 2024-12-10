@@ -16,6 +16,7 @@
  *
  * ****************************************
  */
+
 package org.skeet;
 
 
@@ -23,15 +24,17 @@ import javafx.scene.ImageCursor;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.*;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import org.skeet.models.Entity;
 import org.skeet.models.EntityType;
+import java.util.ArrayList;
 import org.skeet.models.GameManager;
 
-import java.util.ArrayList;
+
 
 /**
  * A class the creates the javafx scene graph for skeet shooter game.
@@ -55,13 +58,18 @@ public class GameView {
     /** The pane that will act as our cursor */
     private Pane bullseyePane;
 
-    /** Array list of labels that will represent the entities in the scene */
+    /** Array list of labels that will represent the entities in the scene. */
     private ArrayList<Label> entities;
 
     /** The model that contains all the game information. */
     private GameManager theModel;
 
 
+    /**
+     * Creates a new game view object that will contain all the data to display our scene.
+     *
+     * @param theModel - a GameManger object that contains all the data about the game.
+     */
     public GameView(GameManager theModel) {
         this.theModel = theModel;
 
@@ -80,7 +88,7 @@ public class GameView {
         lblScore = new Label("Score:");
 
         // Position the score board and add the labels to it
-        scorePane.relocate(50,30);
+        scorePane.relocate(50, 30);
         scorePane.getChildren().add(lblScore);
         scorePane.getChildren().add(lblScoreValue);
 
@@ -94,7 +102,7 @@ public class GameView {
 
         // Add all the skeets and animals to the scene graph
         entities = new ArrayList<>();
-        for(Entity entity : theModel.getEntities()) {
+        for (Entity entity : theModel.getEntities()) {
             Label newEntity = new Label();
             entities.add(newEntity);
             root.getChildren().add(newEntity);
@@ -114,29 +122,38 @@ public class GameView {
         lblScore.setFont(Font.font("Liberation Mono", FontWeight.BOLD, 20));
 
         // Set up a blank cursor so we can make the bullseye bigger
-        // Created with help from: https://stackoverflow.com/questions/21894882/how-to-create-custom-cursor-in-javafx
-        Image cursorImage = new Image(this.getClass().getClassLoader().getResourceAsStream("Empty.png"));
+        // Created with help from:
+        // https://stackoverflow.com/questions/21894882/how-to-create-custom-cursor-in-javafx
+        Image cursorImage = new Image(this.getClass().
+                getClassLoader().
+                getResourceAsStream("Empty.png"));
+
         root.setCursor(new ImageCursor(cursorImage));
 
         // Set the images for all the entities
-        for(int i = 0; i < entities.size(); i++) {
+        for (int i = 0; i < entities.size(); i++) {
             Entity entity = theModel.getEntities().get(i);
             EntityType type = entity.getType();
             Label entityLabel = entities.get(i);
 
-            Image image = new Image(this.getClass().getClassLoader().getResourceAsStream(entity.getImageName()));
+            Image image = new Image(this.getClass()
+                    .getClassLoader()
+                    .getResourceAsStream(entity.getImageName()));
+
             ImageView imageView = new ImageView(image);
-            switch(type) {
-                case DEER:
-                    imageView.setFitHeight(50);
-                    imageView.setFitWidth(100);
-                    break;
-                case EAGLE:
-                    imageView.setFitHeight(40);
-                    imageView.setFitWidth(40);
-                default:
-                    imageView.setFitHeight(20);
-                    imageView.setFitWidth(20);
+            switch (type) {
+              case DEER:
+                  imageView.setFitHeight(50);
+                  imageView.setFitWidth(100);
+                  break;
+              case EAGLE:
+                  imageView.setFitHeight(40);
+                  imageView.setFitWidth(40);
+                  break;
+            default:
+                  imageView.setFitHeight(20);
+                  imageView.setFitWidth(20);
+                  break;
             }
 
             entityLabel.setGraphic(imageView);
