@@ -22,7 +22,7 @@ package org.skeet.models;
 
 abstract class Gun {
     /** Initialize attributes */
-    private final int Magazine_Cap;
+    private final int Magazine_cap;
     private double reloadTime;
     private int ammoLeftInChamber;
     private double timeBetweenShots;
@@ -39,7 +39,7 @@ abstract class Gun {
      */
     public Gun(int magazinecap, double timeBetweenShots,
                double reloadTime, int ammoLeftInChamber) {
-        this.Magazine_Cap = magazinecap;
+        this.Magazine_cap = magazinecap;
         this.timeBetweenShots = timeBetweenShots;
         this.reloadTime = reloadTime;
         this.ammoLeftInChamber = ammoLeftInChamber;
@@ -51,7 +51,7 @@ abstract class Gun {
      * @author - Luis Barrios.
      */
     public void fire() {
-        this.ammoLeftInChamber --;
+        this.ammoLeftInChamber--;
     }
 
     /**
@@ -69,7 +69,7 @@ abstract class Gun {
      * Method to reload gun.
      */
     public void reload() {
-        ammoLeftInChamber = Magazine_Cap;
+        ammoLeftInChamber = Magazine_cap;
     }
 
     /** Getters and setters for various attributes
@@ -77,7 +77,7 @@ abstract class Gun {
      * @author - Luis Barrios.
      */
     public int getMagazineCap() {
-        return Magazine_Cap;
+        return Magazine_cap;
     }
 
     public double getReloadTime() {

@@ -16,11 +16,10 @@
  *
  * ****************************************
  */
+
 package org.skeet.controllers;
 
-
 import javafx.scene.control.Label;
-
 import javafx.stage.Stage;
 import org.skeet.GameView;
 import org.skeet.models.Entity;
@@ -40,6 +39,14 @@ public class GameController {
     /** The view that is displayed to the user playing the game. */
     private GameView theView;
 
+    /**
+     * Constructor for the GameController class.
+     *
+     * @param theModel The GameManger object that holds all the data about the current game.
+     * @param theView The view that is displayed to the user playing the game.
+     *
+     * @author Alex Searle
+     */
     public GameController(GameManager theModel, GameView theView) {
         this.theModel = theModel;
         this.theView = theView;
@@ -73,7 +80,7 @@ public class GameController {
         this.theView.getRoot().setOnMouseDragged(this.theView.getRoot().getOnMouseMoved());
 
         // Set up the event handler for one of the entities is shot
-        for(int i = 0; i < theView.getEntities().size(); i++) {
+        for (int i = 0; i < theView.getEntities().size(); i++) {
             Label skeetView =  theView.getEntities().get(i);
             skeetView.setOnMouseClicked(event -> {
                 int indexOfSkeet = theView.getEntities().indexOf(skeetView);
