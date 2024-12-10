@@ -66,7 +66,8 @@ public abstract class Entity {
      *
      * @author - Alex Searle
      */
-    public Entity(int points, double velocityX, double velocityY, int positionX, int positionY, String imageName) {
+    public Entity(int points, double velocityX, double velocityY,
+                  int positionX, int positionY, String imageName) {
         this.points = points;
         this.velocityX = velocityX;
         this.velocityY = velocityY;
@@ -87,7 +88,7 @@ public abstract class Entity {
         return positionX.get();
     }
 
-    public SimpleDoubleProperty positionXProperty() {
+    public SimpleDoubleProperty positionXaxisProperty() {
         return positionX;
     }
 
@@ -95,11 +96,11 @@ public abstract class Entity {
         return positionY.get();
     }
 
-    public SimpleDoubleProperty positionYProperty() {
+    public SimpleDoubleProperty positionYaxisProperty() {
         return positionY;
     }
 
-    public void hasBeenHit(){
+    public void hasBeenHit() {
         this.isHit = true;
     }
 

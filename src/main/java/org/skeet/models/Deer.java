@@ -48,15 +48,16 @@ public class Deer extends Entity {
     }
 
     @Override
-   public EntityType getType() {
+    public EntityType getType() {
         return type;
-   }
+    }
 
-   /**
-    * Update the position of a deer.
-    */
-   @Override
-   public void updatePosition() {
-       this.positionXProperty().set(this.getPositionX() + this.getVelocityX());
-   }
+    /**
+     * Update the position of a deer.
+     */
+    @Override
+    public void updatePosition() {
+        this.positionXaxisProperty().set(this.getPositionX() + this.getVelocityX());
+    }
+
 }
