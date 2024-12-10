@@ -12,10 +12,12 @@
  * Package: org.skeet
  * Class: Entity
  *
- * Description:
+ * Description: Abstract class for all entities
+ * within the game.
  *
  * ****************************************
  */
+
 package org.skeet.models;
 
 import javafx.beans.property.SimpleDoubleProperty;
@@ -52,6 +54,18 @@ public abstract class Entity {
     private String imageName;
 
 
+    /**
+     * Constructor for an entity within the game.
+     *
+     * @param points number of points the entity is worth.
+     * @param velocityX velocity the entity travels along the x-axis.
+     * @param velocityY velocity the entity travels along the y-axis.
+     * @param positionX x-axis point where entity starts.
+     * @param positionY y-axis point where entity starts.
+     * @param imageName name of the image.
+     *
+     * @author - Alex Searle
+     */
     public Entity(int points, double velocityX, double velocityY, int positionX, int positionY, String imageName) {
         this.points = points;
         this.velocityX = velocityX;
