@@ -55,7 +55,8 @@ public class Main extends Application implements Runnable {
     public void start(Stage primaryStage) {
         //        Scene scene1 = null;
         //        try {
-        //            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/menu.fxml"));
+        //            FXMLLoader loader = new FXMLLoader(getClass()
+        //            .getResource("/Views/menu.fxml"));
         //            Parent root = loader.load();
         //            scene1 = new Scene(root);
         //

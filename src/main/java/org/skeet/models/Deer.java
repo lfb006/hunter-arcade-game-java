@@ -12,12 +12,19 @@
  * Package: org.skeet.EntityFolder
  * Class: Deer
  *
- * Description:
+ * Description: Class that represents deer within the game,
+ * and extends Entity.
  *
  * ****************************************
  */
+
 package org.skeet.models;
 
+/**
+ * Class that represents deer within the game.
+ *
+ * @author - Alex Searle
+ */
 public class Deer extends Entity {
 
     /** Points for a deer. */
@@ -41,15 +48,16 @@ public class Deer extends Entity {
     }
 
     @Override
-   public EntityType getType() {
+    public EntityType getType() {
         return type;
-   }
+    }
 
     /**
      * Update the position of a deer.
      */
-   @Override
-   public void updatePosition() {
-       this.positionXProperty().set(this.getPositionX() + this.getVelocityX());
-   }
+    @Override
+    public void updatePosition() {
+        this.positionXaxisProperty().set(this.getPositionX() + this.getVelocityX());
+    }
+
 }

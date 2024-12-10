@@ -12,10 +12,12 @@
  * Package: org.skeet.EntityFolder
  * Class: Eagle
  *
- * Description:
+ * Description: Class that represents deer within the game,
+ * and extends Entity.
  *
  * ****************************************
  */
+
 package org.skeet.models;
 
 /**
@@ -51,13 +53,13 @@ public class Eagle extends Entity {
      * Updates the position of an eagle.
      */
     public void updatePosition() {
-        this.positionXProperty().set(this.getPositionX() + getVelocityX());
+        this.positionXaxisProperty().set(this.getPositionX() + getVelocityX());
 
         // Make sure that the skeet doesn't start dropping until it is in frame
-        if(this.getPositionX() > 0) {
-            this.positionYProperty().set(this.getPositionY() + (getVelocityY() + Entity.GRAVITY));
-            double newYVelocity = this.getVelocityY() + Entity.GRAVITY;
-            this.setVelocityY(newYVelocity);
+        if (this.getPositionX() > 0) {
+            this.positionYaxisProperty().set(this.getPositionY() + (getVelocityY() + Entity.GRAVITY));
+            double newYaxisVelocity = this.getVelocityY() + Entity.GRAVITY;
+            this.setVelocityY(newYaxisVelocity);
         }
     }
 }
