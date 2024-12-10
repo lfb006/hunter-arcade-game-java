@@ -113,8 +113,8 @@ public class GameController {
         for (int i = 0; i < theModel.getEntities().size(); i++) {
             Label skeetView = theView.getEntities().get(i);
             Entity skeetModel = theModel.getEntities().get(i);
-            skeetView.layoutXProperty().bind(skeetModel.positionXProperty());
-            skeetView.layoutYProperty().bind(skeetModel.positionYProperty());
+            skeetView.layoutXProperty().bind(skeetModel.positionXaxisProperty());
+            skeetView.layoutYProperty().bind(skeetModel.positionYaxisProperty());
         }
     }
 }
