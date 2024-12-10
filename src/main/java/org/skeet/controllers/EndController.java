@@ -29,7 +29,8 @@ import javafx.stage.Stage;
 import org.skeet.GameView;
 import org.skeet.models.GameManager;
 
-/** Controller class for the End screen of the game.
+/**
+ * Controller class for the End screen of the game.
  * This class handles displaying the player's score and allowing the player to restart the game.
  *
  * @author Jameson McParland
