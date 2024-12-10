@@ -48,9 +48,9 @@ abstract class Gun {
      *
      * @author - Luis Barrios.
      */
-    public void fire(){
+    public void fire() {
         this.ammoLeftInChamber --;
-    }
+     }
 
     /**
      * Method to check if gun can shoot.
@@ -74,11 +74,17 @@ abstract class Gun {
      *
      * @author - Luis Barrios.
      */
-    public int getMagazineCap() { return MAGAZINECAP;}
-    public double getReloadTime() { return reloadTime;}
-    public void setReloadTime(double reloadTime) {this.reloadTime = reloadTime;}
-    public int getAmmoLeftInChamber() { return ammoLeftInChamber;}
-    public void setAmmoLeftInChamber(int ammoLeftInChamber) {this.ammoLeftInChamber = ammoLeftInChamber;}
-    public double getTimeBetweenShots() { return timeBetweenShots;}
-    public void setTimeBetweenShots(double timeBetweenShots) {this.timeBetweenShots = timeBetweenShots;}
+    public int getMagazineCap() { return MAGAZINECAP; }
+
+    public double getReloadTime() { return reloadTime; }
+
+    public void setReloadTime(double reloadTime) { this.reloadTime = reloadTime; }
+
+    public int getAmmoLeftInChamber() { return ammoLeftInChamber; }
+
+    public void setAmmoLeftInChamber(int ammoLeftInChamber) { this.ammoLeftInChamber = ammoLeftInChamber; }
+
+    public double getTimeBetweenShots() { return timeBetweenShots; }
+
+    public void setTimeBetweenShots(double timeBetweenShots) { this.timeBetweenShots = timeBetweenShots; }
 }

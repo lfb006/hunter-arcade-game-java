@@ -47,7 +47,7 @@ public class Player {
     /**
      * Player fires the gun.
      */
-    public void shoot(){
+    public void shoot() {
         equippedGun.fire();
     }
 
@@ -59,9 +59,12 @@ public class Player {
     }
 
     /** Getters and setters for attributes*/
-    public String getName(){ return name;}
-    public void setName(String name){ this.name = name;}
-    public int getAmmoLeft(){ return ammoLeft;}
-    public void setAmmoLeft(int ammoLeft) {this.ammoLeft = ammoLeft;}
+    public String getName() { return name; }
+
+    public void setName(String name) { this.name = name; }
+
+    public int getAmmoLeft() { return ammoLeft; }
+
+    public void setAmmoLeft(int ammoLeft) { this.ammoLeft = ammoLeft; }
 
 }
