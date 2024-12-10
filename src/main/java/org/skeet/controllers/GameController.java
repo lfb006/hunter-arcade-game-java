@@ -60,7 +60,8 @@ public class GameController {
      */
     public void initEventHandlers() {
         // todo
-        // When the mouse is moved move the bullseye pane containing the cursor image with it to make it seam
+        // When the mouse is moved move the bullseye pane containing the cursor
+        // image with it to make it seam
         // like a cursor
         this.theView.getRoot().setOnMouseMoved( event -> {
             this.theView.getBullseyePane().relocate(event.getX() - 50, event.getY() - 50);
