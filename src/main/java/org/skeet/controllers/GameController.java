@@ -86,13 +86,14 @@ public class GameController {
             skeetView.setOnMouseClicked(event -> {
                 int indexOfSkeet = theView.getEntities().indexOf(skeetView);
                 Entity skeetModel = theModel.getEntities().get(indexOfSkeet);
-                Label skeetLabel = theView.getEntities().get(indexOfSkeet);
+                // Label skeetLabel = theView.getEntities().get(indexOfSkeet);
                 if (skeetModel.isHit() == false) {
                     theModel.updateScore(skeetModel.getPoints());
                     skeetModel.hasBeenHit();
                 }
                 theView.getEntities().remove(indexOfSkeet);
                 theModel.getEntities().remove(indexOfSkeet);
+                Label skeetLabel = theView.getEntities().get(indexOfSkeet);
                 theView.getRoot().getChildren().remove(skeetLabel);
             });
         }
