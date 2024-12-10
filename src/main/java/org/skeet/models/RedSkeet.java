@@ -58,8 +58,8 @@ public class RedSkeet extends Entity {
 
         // Make sure that the skeet doesn't start dropping until it is in frame
         if (this.getPositionX() > 0) {
-            this.positionYProperty().set(this.getPositionY() +
-                    (this.getVelocityY() + Entity.GRAVITY));
+            this.positionYProperty().set(this.getPositionY()
+                    + (this.getVelocityY() + Entity.GRAVITY));
 
             double newVelocityY = this.getVelocityY() + Entity.GRAVITY;
             this.setVelocityY(newVelocityY);
