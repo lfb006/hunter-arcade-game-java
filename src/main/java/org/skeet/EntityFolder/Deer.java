@@ -24,16 +24,16 @@ import org.skeet.EntityType;
 public class Deer extends Entity {
 
     /** Points for a deer. */
-    public static final int POINTS = 5;
+    private static final int POINTS = 5;
 
     /** Starting x velocity for a deer. */
-    public static final double VELOCITY_X = 0.7;
+    private static final double VELOCITY_X = 0.7;
 
     /** Starting y velocity for a deer. */
-    public static final int VELOCITY_Y = 0;
+    private static final int VELOCITY_Y = 0;
 
     /** The image name for a deer. */
-    public static final String IMAGE = "Deer 1.png";
+    private static final String IMAGE = "Deer 1.png";
 
     /** The entity type for a deer. */
     private final EntityType type;

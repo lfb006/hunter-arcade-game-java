@@ -27,16 +27,16 @@ import org.skeet.EntityType;
 public class RedSkeet extends Entity {
 
     /** Points for a red skeet. */
-    public static final int POINTS = 2;
+    private static final int POINTS = 2;
 
     /** The starting x velocity for a red skeet. */
-    public static final double VELOCITY_X = 0.7;
+    private static final double VELOCITY_X = 0.7;
 
     /** The starting y velocity for a red skeet. */
-    public static final double VELOCITY_Y = -0.02;
+    private static final double VELOCITY_Y = -0.02;
 
     /** The image name for a red skeet. */
-    public static final String IMAGE = "Skeet 1.png";
+    private static final String IMAGE = "Red_Skeet.png";
 
     /** The entity type for a red skeet. */
     private final EntityType type;

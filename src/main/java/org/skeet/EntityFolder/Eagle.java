@@ -27,16 +27,16 @@ import org.skeet.EntityType;
 public class Eagle extends Entity {
 
     /** Points for an eagle. */
-    public static final int POINTS = 7;
+    private static final int POINTS = 7;
 
     /** The starting x velocity for an eagle. */
-    public static final int VELOCITY_X = 1;
+    private static final int VELOCITY_X = 1;
 
     /** The starting y velocity for an eagle */
-    public static final double VELOCITY_Y = -0.075;
+    private static final double VELOCITY_Y = -0.075;
 
     /** The image name for an eagle. */
-    public static final String IMAGE = "Eagle.png";
+    private static final String IMAGE = "Eagle.png";
 
     /** The entity type for an eagle. */
     private final EntityType type;

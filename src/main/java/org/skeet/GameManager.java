@@ -18,7 +18,6 @@
  */
 package org.skeet;
 
-import javafx.beans.property.Property;
 import javafx.beans.property.SimpleIntegerProperty;
 import org.skeet.EntityFolder.*;
 
@@ -48,9 +47,6 @@ public class GameManager {
         initEntities();
     }
 
-    public void setScore(int score) {
-    }
-
     /**
      * Get the list of entities.
      *
@@ -69,6 +65,10 @@ public class GameManager {
         return scoreProperty.get();
     }
 
+    public int getScore() {
+        return scoreProperty.get();
+    }
+
     /**
      * Get the property of the score.
      *
@@ -82,8 +82,10 @@ public class GameManager {
      * Increase the score by one.
      */
     public void updateScore(int score) {
-        int newScore = this.scoreProperty.get() + score;
-        this.scoreProperty.set(newScore);
+        if(score > 0) {
+            int newScore = this.scoreProperty.get() + score;
+            this.scoreProperty.set(newScore);
+        }
     }
 
     /**

@@ -27,16 +27,16 @@ import org.skeet.EntityType;
 public class BlueSkeet extends Entity {
 
     /** Points for a blue skeet. */
-    public static final int POINTS = 1;
+    private static final int POINTS = 1;
 
     /** The starting x velocity for a blue skeet. */
-    public static final double VELOCITY_X = 0.5;
+    private static final double VELOCITY_X = 0.5;
 
     /** The starting y velocity for a blue skeet. */
-    public static final double VELOCITY_Y = -0.01;
+    private static final double VELOCITY_Y = -0.01;
 
     /** The image name for a blue skeet. */
-    public static final String IMAGE = "Skeet 1.png";
+    private static final String IMAGE = "Blue_Skeet.png";
 
     /** The entity type for a blue skeet. */
     private final EntityType type;
