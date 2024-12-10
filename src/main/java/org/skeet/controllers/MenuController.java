@@ -16,6 +16,7 @@
  *
  * ****************************************
  */
+
 package org.skeet.controllers;
 
 import java.net.URL;
@@ -24,12 +25,13 @@ import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
-import org.skeet.models.GameManager;
 import org.skeet.GameView;
+import org.skeet.models.GameManager;
 
 /**
  * Controller class for the game's main menu screen.
  * Handles user interaction on the menu, including starting the game.
+ *
  * @author Jameson McParland
  */
 public class MenuController {
@@ -48,6 +50,8 @@ public class MenuController {
     /**
      * Initializes the controller after the FXML file has been loaded.
      * Ensures that all required FXML components are properly injected.
+     *
+     * @author Jameson McParland
      */
     @FXML
     void initialize() {
@@ -58,6 +62,8 @@ public class MenuController {
      * Handles the "Play" button click event.
      * Starts the game by initializing a new `GameManager` and `GameView`,
      * setting up the game scene, and applying CSS styling to the game view.
+     *
+     * @author Jameson McParland
      */
     @FXML
     private void handlePlayButton() {
