@@ -35,7 +35,7 @@ import org.skeet.models.GameManager;
 
 
 
-/** Hello World.
+/**
  * A class the creates the javafx scene graph for skeet shooter game.
  *
  * @author Alex Searle
