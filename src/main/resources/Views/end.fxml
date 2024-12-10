@@ -26,12 +26,12 @@
             <InnerShadow />
          </effect>
       </Text>
-      <Button fx:id="btnPlayAgain" alignment="CENTER" layoutX="216.0" layoutY="331.0" mnemonicParsing="false" prefHeight="58.0" prefWidth="172.0" text="Play Again" textAlignment="CENTER">
+      <Button fx:id="btnPlayAgain" alignment="CENTER" layoutX="216.0" layoutY="331.0" mnemonicParsing="false" onAction="#handlePlayAgainButton" prefHeight="58.0" prefWidth="172.0" text="Play Again" textAlignment="CENTER">
          <font>
             <Font name="Arial Rounded MT Bold" size="24.0" />
          </font>
       </Button>
-      <HBox layoutX="171.0" layoutY="211.0" prefHeight="100.0" prefWidth="237.0">
+      <HBox layoutX="184.0" layoutY="213.0" prefHeight="100.0" prefWidth="237.0">
          <children>
             <Label fx:id="lblScore" prefHeight="70.0" prefWidth="131.0" text="Score:" textFill="#c31515">
                <font>

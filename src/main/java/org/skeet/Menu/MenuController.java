@@ -21,26 +21,23 @@ package org.skeet.Menu;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.skeet.GameManager;
 import org.skeet.GameView;
 
+/**
+ * Controller class for the game's main menu screen.
+ * Handles user interaction on the menu, including starting the game.
+ */
 public class MenuController {
+
     private Stage stage;
+
     @FXML
     private ResourceBundle resources;
 
@@ -50,25 +47,46 @@ public class MenuController {
     @FXML
     private Button btnPlay;
 
+    /**
+     * Initializes the controller after the FXML file has been loaded.
+     * Ensures that all required FXML components are properly injected.
+     */
     @FXML
     void initialize() {
         assert btnPlay != null : "fx:id=\"btnPlay\" was not injected: check your FXML file 'menu.fxml'.";
-
     }
 
-    @FXML
-    private Button playButton;
-
-
-
+    /**
+     * Handles the "Play" button click event.
+     * Starts the game by initializing a new `GameManager` and `GameView`,
+     * setting up the game scene, and applying CSS styling to the game view.
+     */
     @FXML
     private void handlePlayButton() {
+        // Get the current stage
+        Stage primaryStage = (Stage) btnPlay.getScene().getWindow();
+
+        // Create the game manager and view
         GameManager gameManager = new GameManager();
         GameView gameView = new GameView(gameManager);
-        Scene gameScene = new Scene(gameView.getRoot());
 
-        Stage stage = (Stage) playButton.getScene().getWindow();
+        // Set up the game scene
+        Scene gameScene = new Scene(gameView.getRoot());
+        primaryStage.setTitle("SKEET");
+        primaryStage.setResizable(false);
+        primaryStage.setScene(gameScene);
+        primaryStage.setHeight(1024);
+        primaryStage.setWidth(1792);
+
+        // Apply CSS styling
+        gameView.getRoot().getStyleClass().add("root");
+        gameView.getBullseyePane().getStyleClass().add("bullseye");
+        gameScene.getStylesheets().add(getClass().getResource("/GameView.css").toExternalForm());
+
+        // Display the stage with the new scene
+        primaryStage.show();
+
+        // Set the stage scene (this is redundant and could be removed)
         stage.setScene(gameScene);
     }
-
 }
