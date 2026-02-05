@@ -11,7 +11,7 @@ import org.skeet.models.GameManager;
 /**
  * The main class where the skeet shooter game is run.
  *
- * @author Alex Searle
+ * @author Luis Barrios, Alex Searle
  */
 public class Main extends Application implements Runnable {
 
